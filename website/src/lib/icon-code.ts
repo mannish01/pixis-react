@@ -63,13 +63,13 @@ ${name}.displayName = "${name}";
 export function usageSource(entry: IconEntry, color?: string) {
   const name = toPascal(entry.name);
   const colorAttr = color ? ` color="${color}"` : "";
-  return `import { ${name} } from "pixis-react";\n\n<${name} size={32}${colorAttr} />`;
+  return `import { ${name} } from "@mannish01/pixis-react";\n\n<${name} size={32}${colorAttr} />`;
 }
 
 export function iconUsageSource(entry: IconEntry, color?: string) {
   const name = toKebab(entry.name);
   const colorAttr = color ? ` color="${color}"` : "";
-  return `import { Icon } from "pixis-react";\n\n<Icon name="${name}" size={32}${colorAttr} />`;
+  return `import { Icon } from "@mannish01/pixis-react";\n\n<Icon name="${name}" size={32}${colorAttr} />`;
 }
 
 export function normalizeQuery(value: string) {

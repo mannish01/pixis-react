@@ -180,7 +180,7 @@ export function SiteHeader({
           <div className="hidden sm:block">
             <CopyButton
               onCopy={onCopyInstall}
-              text="npm install pixis-react"
+              text="npm install @mannish01/pixis-react"
               message="Install command copied"
               className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-black transition-colors hover:bg-white/90">
               <TerminalIcon className="size-3.5" />
@@ -192,7 +192,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => {
-                void onCopyInstall("npm install pixis-react", "Install command copied");
+                void onCopyInstall("npm install @mannish01/pixis-react", "Install command copied");
               }}
               aria-label="Copy install command"
               className="grid size-8 place-items-center rounded-lg border border-border bg-surface/60 text-muted transition-colors hover:border-border-strong hover:text-foreground"
@@ -260,7 +260,7 @@ export function SiteHeader({
               type="button"
               onClick={() => {
                 closeMenu();
-                void onCopyInstall("npm install pixis-react", "Install command copied");
+                void onCopyInstall("npm install @mannish01/pixis-react", "Install command copied");
               }}
               className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground"
             >

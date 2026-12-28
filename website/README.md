@@ -1,4 +1,4 @@
-# pixis-react website
+# @mannish01/pixis-react website
 
 A black-and-white editorial showcase for the **Pixis React** library — 493
 icons on a strict grid, with glassy black surfaces and white type: 316 pixel-art
@@ -28,7 +28,7 @@ Open http://localhost:3003
   copy SVG/component with inline confirmation, and SVG download
 - **Spotlight grid** with pointer-following hover glow, loading skeletons, and an
   empty state
-- **Install section** with a copyable `npm install pixis-react` command and
+- **Install section** with a copyable `npm install @mannish01/pixis-react` command and
   usage/package examples
 - Modern sticky navbar with scroll-aware active links, command search
   (`/` or `⌘K`), copyable install command, and a mobile menu; responsive from
@@ -77,7 +77,7 @@ The website is a showcase; the installable package lives in `../icons`:
 ```bash
 cd ../icons
 npm run build        # tsup: CJS + ESM + type declarations
-npm pack             # creates pixis-react-0.5.0.tgz
+npm pack             # creates mannish01-pixis-react-0.5.0.tgz
 ```
 
 The package exposes 493 icons plus the `Icon` wrapper (`name="arrow-down"` or

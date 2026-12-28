@@ -102,7 +102,7 @@ const CONTENT: Record<string, ReactNode> = {
   introduction: (
     <>
       <P>
-        pixis-react is a React icon package built on a strict pixel grid. It ships
+        @mannish01/pixis-react is a React icon package built on a strict pixel grid. It ships
         493 icons: 316 Heroicons pixel marks at 16×16 and 177 Simple Icons brand
         logos pixelated at 32×32. The package is MIT licensed, has zero runtime
         dependencies, and is distributed as ESM, CommonJS, and type declarations.
@@ -208,12 +208,12 @@ const CONTENT: Record<string, ReactNode> = {
       <CodeBlock
         title="terminal"
         language="bash"
-        code={`npm install pixis-react
+        code={`npm install @mannish01/pixis-react
 
 # or
-pnpm add pixis-react
+pnpm add @mannish01/pixis-react
 # or
-yarn add pixis-react`}
+yarn add @mannish01/pixis-react`}
       />
 
       <P>
@@ -229,7 +229,7 @@ yarn add pixis-react`}
         language="json"
         code={`{
   "dependencies": {
-    "pixis-react": "^0.5.0"
+    "@mannish01/pixis-react": "^0.5.0"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -285,7 +285,7 @@ yarn add pixis-react`}
       <CodeBlock
         title="app/page.tsx"
         language="tsx"
-        code={`import { Home, Settings } from "pixis-react";
+        code={`import { Home, Settings } from "@mannish01/pixis-react";
 
 export function App() {
   return (
@@ -312,7 +312,7 @@ export function App() {
       <CodeBlock
         title="Color and size"
         language="tsx"
-        code={`import { Home } from "pixis-react";
+        code={`import { Home } from "@mannish01/pixis-react";
 
 export function BrandMark() {
   return <Home size={48} color="#ffffff" />;
@@ -381,7 +381,7 @@ export function BrandMark() {
       <CodeBlock
         title="usage.tsx"
         language="tsx"
-        code={`import { Home, GitHub } from "pixis-react";
+        code={`import { Home, GitHub } from "@mannish01/pixis-react";
 
 export function Example() {
   return (
@@ -470,7 +470,7 @@ export function Example() {
       <CodeBlock
         title="Icon lookup"
         language="tsx"
-        code={`import { Icon } from "pixis-react";
+        code={`import { Icon } from "@mannish01/pixis-react";
 
 export function Dynamic({ id }: { id: string }) {
   return <Icon name={id} size={32} color="currentColor" />;
@@ -540,10 +540,10 @@ export function Dynamic({ id }: { id: string }) {
   FiveHundredPx,
   Home,
   SignalMessenger,
-} from "pixis-react";
+} from "@mannish01/pixis-react";
 
 // kebab lookup for dynamic names
-import { Icon } from "pixis-react";
+import { Icon } from "@mannish01/pixis-react";
 
 <Icon name="arrow-down" size={32} />`}
       />
@@ -622,7 +622,7 @@ import { Icon } from "pixis-react";
       <CodeBlock
         title="Recoloring"
         language="tsx"
-        code={`import { GitHub, Home, Icon } from "pixis-react";
+        code={`import { GitHub, Home, Icon } from "@mannish01/pixis-react";
 
 export function Examples() {
   return (
@@ -769,7 +769,7 @@ npm pack`}
           ["Brand output", "assets/brands/svg (32×32 generated)", "177 icons"],
           ["Components", "src/icons", "493 components"],
           ["Manifest", "scripts/icons-manifest.json", "493 entries"],
-          ["Package", "dist + pixis-react-0.5.0.tgz", "493 exports"],
+          ["Package", "dist + mannish01-pixis-react-0.5.0.tgz", "493 exports"],
         ]}
       />
 
@@ -899,7 +899,7 @@ npm pack`}
   license: (
     <>
       <P>
-        The pixis-react package and generated components are MIT licensed. The
+        The @mannish01/pixis-react package and generated components are MIT licensed. The
         Heroicons pixel sources are MIT. Simple Icons source data is CC0-1.0.
         Brand names and logos remain trademarks of their respective owners.
       </P>

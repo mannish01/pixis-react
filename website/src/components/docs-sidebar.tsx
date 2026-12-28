@@ -96,7 +96,7 @@ export function DocsSidebar() {
                 Documentation
               </p>
               <p className="mt-1 font-display text-lg text-foreground">
-                pixis-react
+                @mannish01/pixis-react
               </p>
             </div>
             <span className="rounded-md border border-border px-1.5 py-1 font-mono text-[10px] text-dim">

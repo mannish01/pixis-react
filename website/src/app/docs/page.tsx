@@ -8,7 +8,7 @@ import { DocsSidebar } from "@/components/docs-sidebar";
 import { ScrollProgress } from "@/components/interaction";
 
 export const metadata: Metadata = {
-  title: "Documentation — pixis-react",
+  title: "Documentation — @mannish01/pixis-react",
   description:
     "Documentation for 493 pixel-art icons and brand logos: installation, quick start, API, icon names, pixel rules, color, the browser, build, FAQ, and license.",
 };

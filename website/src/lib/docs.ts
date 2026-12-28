@@ -23,9 +23,9 @@ export const DOC_SECTIONS: DocSection[] = [
     kicker: "Overview",
     group: "Getting started",
     description:
-      "What pixis-react is, what is inside the 493 icons, and how the pixel and brand marks are built.",
+      "What @mannish01/pixis-react is, what is inside the 493 icons, and how the pixel and brand marks are built.",
     search:
-      "pixis-react 493 icons 316 pixel 177 brand 24 editing 24 developer 129 domains services pixel art MIT React 18+",
+      "@mannish01/pixis-react 493 icons 316 pixel 177 brand 24 editing 24 developer 129 domains services pixel art MIT React 18+",
   },
   {
     id: "installation",
@@ -34,7 +34,7 @@ export const DOC_SECTIONS: DocSection[] = [
     group: "Getting started",
     description:
       "Install the package with npm, pnpm, or yarn, and check the React and peer-dependency requirements.",
-    search: "install npm pnpm yarn pixis-react React 18 peer dependency package.json",
+    search: "install npm pnpm yarn @mannish01/pixis-react React 18 peer dependency package.json",
   },
   {
     id: "quick-start",

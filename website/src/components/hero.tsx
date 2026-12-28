@@ -215,7 +215,7 @@ export function Hero({
             <span>ESM · CJS · types</span>
           </div>
           <code className="font-mono text-[11px] text-muted">
-            import {"{"} Home {"}"} from "pixis-react"
+            import {"{"} Home {"}"} from "@mannish01/pixis-react"
           </code>
         </div>
 

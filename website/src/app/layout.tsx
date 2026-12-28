@@ -32,12 +32,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "pixis-react — pixel-art React icons + brand logos",
+  title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
   description:
     "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32. Install the npm package, search, preview, copy, or download any icon.",
   metadataBase: new URL("http://localhost:3000"),
   openGraph: {
-    title: "pixis-react — pixel-art React icons + brand logos",
+    title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:
       "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32, distributed as a tree-shakable npm package.",
     type: "website",

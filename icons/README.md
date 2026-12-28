@@ -1,4 +1,4 @@
-# pixis-react
+# @mannish01/pixis-react
 
 An icon library for React with two kinds of marks:
 
@@ -11,15 +11,15 @@ An icon library for React with two kinds of marks:
 ## Install
 
 ```bash
-npm install pixis-react
+npm install @mannish01/pixis-react
 # or
-yarn add pixis-react
+yarn add @mannish01/pixis-react
 ```
 
 ## Usage
 
 ```tsx
-import { Home, Settings, User, Figma } from "pixis-react";
+import { Home, Settings, User, Figma } from "@mannish01/pixis-react";
 
 export function App() {
   return (
@@ -36,7 +36,7 @@ export function App() {
 Or use the wrapper component:
 
 ```tsx
-import { Icon } from "pixis-react";
+import { Icon } from "@mannish01/pixis-react";
 
 <Icon name="home" size={24} aria-label="Home" />
 <Icon name="figma" size={32} color="#ff3e00" aria-label="Figma" />

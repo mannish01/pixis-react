@@ -1,10 +1,10 @@
-# pixis-react
+# @mannish01/pixis-react
 
 Pixel-art icons and pixelated brand marks for React, with a Next.js showcase.
 
 ## Structure
 
-- `icons/` — the publishable npm package `pixis-react`: 493 icons (316 pixel
+- `icons/` — the publishable npm package `@mannish01/pixis-react`: 493 icons (316 pixel
   marks at 16×16 + 177 brand marks at 32×32), source, build scripts, and
   generated manifest.
 - `website/` — the Next.js demo site with search, preview modal, copy/download,
@@ -29,15 +29,17 @@ icon sources change.
 
 ## npm status
 
-`pixis-react` is prepared for publication but not yet published. The package
+`@mannish01/pixis-react` is prepared for publication but not yet published. The package
 name is available on npm. Publish from `icons/` after logging in with npm and,
 if your account requires it, completing 2FA:
 
 ```bash
 cd icons
 npm login
-npm publish
+npm publish --access public
 ```
+
+Scoped packages are private by default, so `--access public` is required.
 
 For a first public release, confirm the tarball with `npm pack --dry-run` and
 check that `dist/`, `README.md`, and the package metadata are included. If the

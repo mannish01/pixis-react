@@ -22,7 +22,7 @@ export function DocsIntro() {
             Build with pixel-perfect icons.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Everything you need to install pixis-react, use the 493 icons, understand
+            Everything you need to install @mannish01/pixis-react, use the 493 icons, understand
             the 16×16 and 32×32 grids, recolor marks, and regenerate the package.
           </p>
 
@@ -51,7 +51,7 @@ export function DocsIntro() {
             </span>
           </div>
           <pre className="mt-3 overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300">
-            {`import { Home } from "pixis-react";
+            {`import { Home } from "@mannish01/pixis-react";
 
 <Home size={32} />`}
           </pre>

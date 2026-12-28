@@ -52,7 +52,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li className="font-mono text-[12px] text-foreground">
-                npm install pixis-react
+                npm install @mannish01/pixis-react
               </li>
               <li>
                 <a
@@ -71,7 +71,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-[11px] text-dim sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 pixis-react</p>
+          <p>© 2026 @mannish01/pixis-react</p>
           <p>Designed for the pixel.</p>
           <a href="#top" className="transition-colors hover:text-foreground">
             Back to top ↑

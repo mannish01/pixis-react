@@ -22,7 +22,7 @@ export function InstallSection({
             One install. Zero setup.
           </h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-            pixis-react ships as a tree-shakable ESM and CJS package with type
+            @mannish01/pixis-react ships as a tree-shakable ESM and CJS package with type
             declarations. Drop an icon in and inherit{" "}
             <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">
               currentColor
@@ -33,11 +33,11 @@ export function InstallSection({
           <div className="glass-panel backdrop-blur-xl mt-6 flex items-center gap-2 rounded-xl border border-border bg-black/40 p-2 pl-4">
             <span className="font-mono text-sm text-pink">$</span>
             <code className="flex-1 truncate font-mono text-[13px] text-foreground">
-              npm install pixis-react
+              npm install @mannish01/pixis-react
             </code>
             <CopyButton
               onCopy={onCopyInstall}
-              text="npm install pixis-react"
+              text="npm install @mannish01/pixis-react"
               message="Install command copied"
               className="inline-flex items-center gap-1.5 rounded-lg bg-pink-soft px-2.5 py-1.5 text-xs font-medium text-pink transition-colors hover:bg-pink/20"
             >
@@ -70,7 +70,7 @@ export function InstallSection({
               </span>
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-300">
-              {`import { Home, Settings } from "pixis-react";
+              {`import { Home, Settings } from "@mannish01/pixis-react";
 
 export function App() {
   return (

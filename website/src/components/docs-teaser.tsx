@@ -76,9 +76,9 @@ export function DocsTeaser() {
                 <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-300">
                   {`## Quick start
 
-npm install pixis-react
+npm install @mannish01/pixis-react
 
-import { Home } from "pixis-react";
+import { Home } from "@mannish01/pixis-react";
 
 <Home size={32} />`}
                 </pre>
