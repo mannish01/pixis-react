@@ -14,6 +14,8 @@ const topics = [
   "License",
 ];
 
+import { internalPath } from "@/lib/base-path";
+
 export function DocsTeaser() {
   return (
     <section className="border-t border-border bg-background py-20 sm:py-24">
@@ -46,14 +48,14 @@ export function DocsTeaser() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="/docs"
+                  href={internalPath("/docs")}
                   className="group inline-flex items-center gap-2 rounded-xl bg-pink px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-pink-hover"
                 >
                   Read the documentation
                   <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
                 <a
-                  href="/docs#api-reference"
+                  href={internalPath("/docs#api-reference")}
                   className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface/40 px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-pink/50"
                 >
                   Jump to API

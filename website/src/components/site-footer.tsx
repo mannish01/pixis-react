@@ -1,6 +1,8 @@
 import { ArrowUpRightIcon, LogoMark } from "./icons";
 import { PwaInstall } from "./pwa-install";
 
+import { internalPath } from "@/lib/base-path";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
@@ -26,7 +28,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li>
-                <a href="/docs" className="transition-colors hover:text-foreground">
+                <a href={internalPath("/docs")} className="transition-colors hover:text-foreground">
                   Documentation
                 </a>
               </li>

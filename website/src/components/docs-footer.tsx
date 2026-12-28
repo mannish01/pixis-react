@@ -1,13 +1,15 @@
 import { ArrowUpRightIcon, LogoMark } from "./icons";
 import { PwaInstall } from "./pwa-install";
 
+import { internalPath } from "@/lib/base-path";
+
 export function DocsFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="/" className="flex items-center gap-2.5">
+            <a href={internalPath("/")} className="flex items-center gap-2.5">
               <LogoMark />
               <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
                 pixis
@@ -26,7 +28,7 @@ export function DocsFooter() {
             </p>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li>
-                <a href="/" className="transition-colors hover:text-foreground">
+                <a href={internalPath("/")} className="transition-colors hover:text-foreground">
                   Overview
                 </a>
               </li>

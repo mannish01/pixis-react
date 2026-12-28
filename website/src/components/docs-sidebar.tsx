@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { DOC_GROUPS, DOC_SECTIONS } from "@/lib/docs";
 
+import { internalPath } from "@/lib/base-path";
+
 export function DocsSidebar() {
   const [active, setActive] = useState(DOC_SECTIONS[0].id);
 
@@ -142,7 +144,7 @@ export function DocsSidebar() {
 
           <div className="mt-4 border-t border-border pt-4">
             <a
-              href="/"
+              href={internalPath("/")}
               className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs text-muted transition-colors hover:text-foreground"
             >
               Back to overview

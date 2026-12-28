@@ -13,6 +13,8 @@ import {
   TerminalIcon,
 } from "./icons";
 
+import { internalPath } from "@/lib/base-path";
+
 const HOME_LINKS = [
   { href: "#icons", label: "Library" },
   { href: "/docs", label: "Docs" },
@@ -139,7 +141,7 @@ export function SiteHeader({
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={internalPath(link.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
                     isActive
@@ -228,7 +230,7 @@ export function SiteHeader({
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={internalPath(link.href)}
                   onClick={closeMenu}
                   aria-current={isActive ? "page" : undefined}
                   className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${

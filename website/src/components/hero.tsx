@@ -8,6 +8,7 @@ import {
   ChevronDownIcon,
   TerminalIcon,
 } from "./icons";
+import { internalPath } from "@/lib/base-path";
 
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -223,7 +224,7 @@ export function Hero({
                 <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
-                href="/docs"
+                href={internalPath("/docs")}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface/60 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-pink/50"
               >
                 <BookIcon className="size-4 text-pink" />
