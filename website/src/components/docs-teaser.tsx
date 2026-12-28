@@ -62,8 +62,8 @@ export function DocsTeaser() {
               </div>
             </div>
 
-            <div className="glass-panel backdrop-blur-xl rounded-2xl border border-border bg-surface p-2">
-              <div className="rounded-xl bg-black/30">
+            <div className="glass-panel backdrop-blur-xl min-w-0 rounded-2xl border border-border bg-surface p-2">
+              <div className="min-w-0 rounded-xl bg-black/30">
                 <div className="flex items-center gap-2 border-b border-border px-3 py-2">
                   <BookIcon className="size-3.5 text-pink" />
                   <span className="font-mono text-[11px] text-muted">
@@ -73,7 +73,7 @@ export function DocsTeaser() {
                     MD
                   </span>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-300">
+                <pre className="max-w-full overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-300">
                   {`## Quick start
 
 npm install @mannish01/pixis-react
