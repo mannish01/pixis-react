@@ -29,9 +29,11 @@ icon sources change.
 
 ## npm status
 
-`@mannish01/pixis-react` is prepared for publication but not yet published. The package
-name is available on npm. Publish from `icons/` after logging in with npm and,
-if your account requires it, completing 2FA:
+`@mannish01/pixis-react@0.5.0` is published and set as `latest` on npm. A clean
+install exposes 493 icon exports; `GitHub` is 32×32 crisp and `academic-cap` is
+16×16 crisp.
+
+To publish a future version from `icons/`:
 
 ```bash
 cd icons
@@ -39,11 +41,8 @@ npm login
 npm publish --access public
 ```
 
-Scoped packages are private by default, so `--access public` is required.
-
-For a first public release, confirm the tarball with `npm pack --dry-run` and
-check that `dist/`, `README.md`, and the package metadata are included. If the
-account uses 2FA, use `npm publish --otp=<code>`.
+Scoped packages are private by default, so `--access public` is required. If the
+account uses 2FA, use `npm publish --access public --otp=<code>`.
 
 ## License
 
