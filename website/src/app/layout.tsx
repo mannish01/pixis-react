@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { PwaRegister } from "../components/pwa-register";
 import "./globals.css";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -42,6 +45,21 @@ export const metadata: Metadata = {
       "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32, distributed as a tree-shakable npm package.",
     type: "website",
   },
+  manifest: `${basePath}/manifest.webmanifest`,
+  applicationName: "pixis",
+  icons: {
+    icon: [
+      { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    apple: `${basePath}/apple-touch-icon.png`,
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-title": "pixis",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+  },
 };
 
 export default function RootLayout({
@@ -59,6 +77,7 @@ export default function RootLayout({
               'try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}',
           }}
         />
+        <PwaRegister />
         {children}
       </body>
     </html>

@@ -26,6 +26,14 @@ The site is deployed as a static export to GitHub Pages:
 `NEXT_PUBLIC_SITE_URL=https://mannish01.github.io/pixis-react`, then uploads
 `website/out` with the Pages workflow. The Pages source is `main` at `/`.
 
+## Install as an app
+
+The site is a progressive web app. `public/manifest.webmanifest` defines the
+`pixis` standalone app, and `public/sw.js` caches the app shell plus runtime
+assets for offline use. The footer includes an **Install app** button where the
+browser supports it; on iPhone use Share → Add to Home Screen, and on Android or
+desktop use the browser menu → Install app.
+
 ## Features
 
 - **493 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,

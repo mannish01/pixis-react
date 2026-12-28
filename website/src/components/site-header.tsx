@@ -123,7 +123,7 @@ export function SiteHeader({
         <a href="#top" className="group flex items-center gap-2.5" onClick={closeMenu}>
           <LogoMark className="transition-transform duration-300 group-hover:scale-110" />
           <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
-            pixis<span className="text-pink">.</span>icons
+            pixis
           </span>
           <span className="hidden rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] text-dim md:inline">
             v0.5.0

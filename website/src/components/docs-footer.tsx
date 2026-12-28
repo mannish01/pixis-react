@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon, LogoMark } from "./icons";
+import { PwaInstall } from "./pwa-install";
 
 export function DocsFooter() {
   return (
@@ -9,13 +10,14 @@ export function DocsFooter() {
             <a href="/" className="flex items-center gap-2.5">
               <LogoMark />
               <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
-                pixis<span className="text-pink">.</span>icons
+                pixis
               </span>
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
               Documentation for the 493-icon pixel-art and brand-mark package.
               Built for the pixel.
             </p>
+            <PwaInstall />
           </div>
 
           <div>
