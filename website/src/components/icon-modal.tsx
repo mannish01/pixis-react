@@ -1,0 +1,213 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  componentSource,
+  iconUsageSource,
+  toKebab,
+  usageSource,
+  viewBoxOf,
+  type IconEntry,
+} from "@/lib/icon-code";
+import { CloseIcon, DownloadIcon } from "./icons";
+import { CopyButton } from "./interaction";
+
+export function IconModal({
+  icon,
+  onClose,
+  onCopy,
+  onDownload,
+}: {
+  icon: IconEntry;
+  onClose: () => void;
+  onCopy: (text: string, message: string) => Promise<boolean>;
+  onDownload: (icon: IconEntry) => void;
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const viewBox = viewBoxOf(icon.svg);
+  const viewBoxSize = viewBox.split(/\s+/).pop();
+  const iconSize = icon.size ?? (viewBoxSize === "32" ? 32 : viewBoxSize === "24" ? 24 : 16);
+  const isBrand = icon.kind === "brand" || iconSize === 32;
+  const scale = (160 / iconSize).toFixed(1).replace(/\.0$/, "");
+  const [color, setColor] = useState("#ffffff");
+  const usage = usageSource(icon, color);
+  const iconUsage = iconUsageSource(icon, color);
+  const component = componentSource(icon);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+
+  return (
+    <div
+      className="modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="icon-modal-title"
+        className="glass-panel backdrop-blur-xl modal-panel flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-surface sm:max-w-4xl sm:rounded-2xl"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 sm:px-5">
+          <div>
+            <h2
+              id="icon-modal-title"
+              className="font-display text-lg text-foreground"
+            >
+              {icon.name}
+            </h2>
+            <p className="mt-1 text-[11px] text-dim">
+              {isBrand ? `${iconSize}×${iconSize} · pixelated brand mark · Simple Icons` : `${iconSize}×${iconSize} · pixel art · MIT`} ·{" "}
+              <span className="font-mono text-[10px] text-muted">
+                {toKebab(icon.name)}
+              </span>
+            </p>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close icon preview"
+            className="rounded-lg border border-border bg-surface p-2 text-muted transition-colors hover:border-border-strong hover:text-foreground"
+          >
+            <CloseIcon className="size-4" />
+          </button>
+        </div>
+
+        <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[auto_1fr]">
+          <div className="relative flex items-center justify-center border-b border-border bg-black/30 p-6 md:border-b-0 md:border-r">
+            <div className="pixel-grid pointer-events-none absolute inset-0 opacity-60" />
+            <div className="glass-panel backdrop-blur-xl relative grid size-56 place-items-center rounded-xl border border-border bg-surface/60 p-6">
+              <span
+                className="icon-svg h-40 w-40 text-pink"
+                style={{ color }}
+                dangerouslySetInnerHTML={{ __html: icon.svg }}
+              />
+            </div>
+            <span className="absolute bottom-3 left-3 rounded border border-border bg-surface/80 px-2 py-1 font-mono text-[10px] text-dim">
+              160 px · {scale}×
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-4 p-4 sm:p-5">
+            <div className="mb-1 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 px-3 py-2">
+              <label
+                htmlFor="icon-color"
+                className="text-[11px] uppercase tracking-wider text-dim"
+              >
+                Color
+              </label>
+              <input
+                id="icon-color"
+                type="color"
+                value={color}
+                onChange={(event) => setColor(event.target.value)}
+                className="size-7 cursor-pointer rounded-md border border-border bg-surface p-0"
+              />
+              <code className="font-mono text-[11px] text-muted">{color}</code>
+              <button
+                type="button"
+                onClick={() => setColor("#ffffff")}
+                className="rounded-md border border-border px-2 py-1 text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              >
+                Reset
+              </button>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[11px] uppercase tracking-wider text-dim">
+                  Usage
+                </p>
+                <CopyButton
+                  onCopy={onCopy}
+                  text={usage}
+                  message="Usage code copied"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-[11px] font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
+                >
+                  Copy usage
+                </CopyButton>
+              </div>
+              <pre className="code-block mt-2 overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-zinc-300">
+                {usage}
+              </pre>
+            </div>
+
+            <div className="rounded-lg border border-border bg-surface/40 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] uppercase tracking-wider text-dim">
+                  Icon usage
+                </p>
+                <CopyButton
+                  onCopy={onCopy}
+                  text={iconUsage}
+                  message="Icon usage copied"
+                  className="rounded-md border border-border px-2 py-1 text-[11px] font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
+                >
+                  Copy
+                </CopyButton>
+              </div>
+              <pre className="code-block mt-2 overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-zinc-300">
+                {iconUsage}
+              </pre>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <CopyButton
+                onCopy={onCopy}
+                text={component}
+                message="Component code copied"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-pink/50"
+              >
+                Copy component
+              </CopyButton>
+              <CopyButton
+                onCopy={onCopy}
+                text={icon.svg}
+                message="SVG copied"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              >
+                Copy SVG
+              </CopyButton>
+              <button
+                type="button"
+                onClick={() => onDownload(icon)}
+                className="col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-pink px-3 py-2 text-xs font-semibold text-black transition-colors hover:bg-pink-hover"
+              >
+                <DownloadIcon className="size-3.5" />
+                Download SVG
+              </button>
+            </div>
+
+            <details className="border-t border-border pt-3">
+              <summary className="cursor-pointer text-xs font-medium text-muted transition-colors hover:text-foreground">
+                View component source
+              </summary>
+              <pre className="code-block mt-2 max-h-64 overflow-auto p-3 font-mono text-[11px] leading-relaxed text-zinc-400">
+                {component}
+              </pre>
+            </details>
+
+            <p className="text-[11px] leading-relaxed text-dim">
+              {isBrand
+                ? `Pixelated 32×32 brand mark. Recolor with the picker, \`color\`, or CSS \`color\`; it also works as a normal icon via \`<Icon name="${toKebab(icon.name)}" />\`. `
+                : "Pixelated 16×16 mark. Recolor with the picker, `color`, or CSS `color`. "}
+              Accepts{" "}
+              <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[10px] text-foreground">
+                size
+              </code>
+              ,{" "}
+              <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[10px] text-foreground">
+                color
+              </code>
+              , and all SVG props. Defaults to {iconSize}.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

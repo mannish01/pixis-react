@@ -1,0 +1,83 @@
+import { ArrowUpRightIcon, LogoMark } from "./icons";
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-black">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <a href="#top" className="flex items-center gap-2.5">
+              <LogoMark />
+              <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
+                pixis<span className="text-pink">.</span>icons
+              </span>
+            </a>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              Pixel-art icons for React plus pixelated brand-logo marks, all
+              monochrome and ready to drop into an app.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-dim">
+              Library
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-muted">
+              <li>
+                <a href="/docs" className="transition-colors hover:text-foreground">
+                  Documentation
+                </a>
+              </li>
+              <li>
+                <a href="#icons" className="transition-colors hover:text-foreground">
+                  Browse icons
+                </a>
+              </li>
+              <li>
+                <a href="#spec" className="transition-colors hover:text-foreground">
+                  Specification
+                </a>
+              </li>
+              <li>
+                <a href="#install" className="transition-colors hover:text-foreground">
+                  Install
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-dim">
+              Package
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-muted">
+              <li className="font-mono text-[12px] text-foreground">
+                npm install pixis-react
+              </li>
+              <li>
+                <a
+                  href="https://github.com/tailwindlabs/heroicons"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                >
+                  Built on Heroicons
+                  <ArrowUpRightIcon className="size-3" />
+                </a>
+              </li>
+              <li className="text-[11px] text-dim">MIT licensed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-[11px] text-dim sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 pixis-react</p>
+          <p>Designed for the pixel.</p>
+          <a href="#top" className="transition-colors hover:text-foreground">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

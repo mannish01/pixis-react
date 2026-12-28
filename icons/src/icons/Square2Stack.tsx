@@ -1,0 +1,40 @@
+import { SVGProps } from "react";
+
+interface IconProps extends SVGProps<SVGSVGElement> {
+  size?: number | string;
+  color?: string;
+}
+
+export const Square2Stack = ({ size = 16, color = "currentColor", ...props }: IconProps) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 16 16"
+    width={size}
+    height={size}
+    fill="currentColor"
+    color={color}
+    shapeRendering="crispEdges"
+    {...props}
+  >
+    <rect x="2" y="2" width="9" height="1"/>
+  <rect x="2" y="3" width="5" height="1"/>
+  <rect x="2" y="4" width="2" height="1"/>
+  <rect x="2" y="5" width="2" height="1"/>
+  <rect x="5" y="5" width="9" height="1"/>
+  <rect x="2" y="6" width="2" height="1"/>
+  <rect x="5" y="6" width="9" height="1"/>
+  <rect x="2" y="7" width="1" height="1"/>
+  <rect x="5" y="7" width="9" height="1"/>
+  <rect x="2" y="8" width="1" height="1"/>
+  <rect x="5" y="8" width="9" height="1"/>
+  <rect x="2" y="9" width="1" height="1"/>
+  <rect x="5" y="9" width="9" height="1"/>
+  <rect x="2" y="10" width="1" height="1"/>
+  <rect x="5" y="10" width="9" height="1"/>
+  <rect x="5" y="11" width="9" height="1"/>
+  <rect x="5" y="12" width="9" height="1"/>
+  <rect x="5" y="13" width="9" height="1"/>
+  </svg>
+);
+
+Square2Stack.displayName = "Square2Stack";

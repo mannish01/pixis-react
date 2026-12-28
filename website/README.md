@@ -1,0 +1,98 @@
+# pixis-react website
+
+A black-and-white editorial showcase for the **Pixis React** library — 493
+icons on a strict grid, with glassy black surfaces and white type: 316 pixel-art
+icons at 16×16 plus 177 monochrome pixelated brand logos at 32×32 (24 editing
+apps, 24 developer tools, 129 domains/services). Search, preview, copy code, or
+download any SVG.
+
+## Run locally
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3003
+
+## Features
+
+- **493 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,
+  plus 177 pixelated monochrome brand logos from Simple Icons (CC0-1.0) at 32×32
+  (24 editing apps, 24 developer tools, 129 domains/services)
+- Asymmetrical hero: Instrument Serif headline, mono wordmark, live code specimen,
+  and floating icon previews
+- Icon marquee, scroll reveals, count-up stats, and restrained motion
+  (`prefers-reduced-motion` disables decorative motion)
+- **Live search** that ignores hyphens (`bars2` finds `Bars2`)
+- **Preview modal** with a 160px pixel-grid preview, usage snippet, component source,
+  copy SVG/component with inline confirmation, and SVG download
+- **Spotlight grid** with pointer-following hover glow, loading skeletons, and an
+  empty state
+- **Install section** with a copyable `npm install pixis-react` command and
+  usage/package examples
+- Modern sticky navbar with scroll-aware active links, command search
+  (`/` or `⌘K`), copyable install command, and a mobile menu; responsive from
+  mobile to wide desktop
+- **`/docs` documentation route**: grouped sections, a sticky section index that
+  stays on screen while the notes scroll, live section search, and a mobile
+  contents drawer
+- Static prerendered route; icons load from a static manifest
+
+## Regenerate the icon manifest
+
+The manifest maps generated components back to their SVG sources:
+
+```bash
+cd ../icons
+node scripts/generate-manifest.js
+cp scripts/icons-manifest.json ../website/public/icons-manifest.json
+```
+
+The generator matches components to SVGs by PascalCase filename, so icons with
+numbers or acronyms (`Bars2`, `XMark`) resolve correctly.
+
+## Pixel art pipeline
+
+Icons are true 16×16 pixel art generated from the Heroicons sources, and the 177 brand logos (24 editing, 24 developer, 129 domains/services) are 32×32 pixel art generated from Simple Icons:
+
+```bash
+cd ../icons
+python3 scripts/pixelate.py --backup   # rsvg-convert + Pillow, 16×16
+python3 scripts/pixelate.py --size 32 --input assets/brands-src/svg \
+  --output assets/brands/svg  # 32×32 brand logos
+npm run build:icons
+npm run build
+```
+
+Pixel smooth originals live in `.backup/svg-smooth/`; brand sources live in
+`assets/brands-src/svg/`, with generated 32×32 outputs in `assets/brands/svg/`.
+The converter is idempotent and
+fails if any icon is blank or missing its source. Brand logos are included by
+`build:icons`; regenerate the manifest after converting.
+
+## Build the npm package
+
+The website is a showcase; the installable package lives in `../icons`:
+
+```bash
+cd ../icons
+npm run build        # tsup: CJS + ESM + type declarations
+npm pack             # creates pixis-react-0.5.0.tgz
+```
+
+The package exposes 493 icons plus the `Icon` wrapper (`name="arrow-down"` or
+`name="ArrowDown"`), with working `dist/index.js` and `dist/index.mjs` entry
+points. Brand logos are 32×32 pixel-art marks (177, including 129 domain/service logos); pixel icons are 16×16.
+
+## Build for production
+
+```bash
+npm run build
+npm start
+```
+
+## License
+
+Pixel icons sourced from Heroicons (MIT). Brand logos from Simple Icons
+(CC0-1.0); brand names and logos remain trademarks of their respective owners.
+Website and package code are MIT.
