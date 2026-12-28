@@ -14,6 +14,17 @@ npm run dev
 
 Open http://localhost:3003
 
+## Deploy
+
+The site is deployed as a static export to GitHub Pages:
+
+<https://mannish01.github.io/pixis-react/>
+
+`.github/workflows/deploy-pages.yml` builds with `NEXT_EXPORT=1`,
+`NEXT_PUBLIC_BASE_PATH=/pixis-react`, and
+`NEXT_PUBLIC_SITE_URL=https://mannish01.github.io/pixis-react`, then uploads
+`website/out` with the Pages workflow. The Pages source is `main` at `/`.
+
 ## Features
 
 - **493 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,

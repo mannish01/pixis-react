@@ -8,7 +8,8 @@ Pixel-art icons and pixelated brand marks for React, with a Next.js showcase.
   marks at 16×16 + 177 brand marks at 32×32), source, build scripts, and
   generated manifest.
 - `website/` — the Next.js demo site with search, preview modal, copy/download,
-  and `/docs`.
+  and `/docs`. Live at <https://mannish01.github.io/pixis-react/>, deployed by
+  `.github/workflows/deploy-pages.yml` as a static export.
 
 ## Local development
 
