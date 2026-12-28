@@ -18,7 +18,7 @@ function IconCard({
       type="button"
       data-spotlight
       onClick={(event) => onSelect(icon, event.currentTarget)}
-      className="card-spotlight group relative flex flex-col items-center gap-2.5 rounded-xl border border-border bg-white/[0.02] px-3 py-4 text-center transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-white/[0.04]"
+      className="card-spotlight group relative flex flex-col items-center gap-2.5 rounded-xl border border-border bg-surface px-3 py-4 text-center transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-2"
     >
       <span className="absolute right-2 top-2 grid size-5 place-items-center rounded border border-transparent text-pink opacity-0 transition group-hover:opacity-100">
         <PlusIcon className="size-3" />
@@ -84,7 +84,7 @@ export function IconBrowser({
   return (
     <section
       id="icons"
-      className="scroll-mt-24 border-t border-border bg-black py-20 sm:py-24"
+      className="scroll-mt-24 border-t border-border bg-background py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

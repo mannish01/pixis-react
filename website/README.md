@@ -1,10 +1,11 @@
 # @mannish01/pixis-react website
 
-A black-and-white editorial showcase for the **Pixis React** library — 493
+A dark editorial showcase for the **Pixis React** library — 493
 icons on a strict grid, with glassy black surfaces and white type: 316 pixel-art
 icons at 16×16 plus 177 monochrome pixelated brand logos at 32×32 (24 editing
 apps, 24 developer tools, 129 domains/services). Search, preview, copy code, or
-download any SVG.
+download any SVG. Switch to light with the sun/moon button in the navbar; the
+choice is remembered on this device.
 
 ## Run locally
 
@@ -44,6 +45,8 @@ The site is deployed as a static export to GitHub Pages:
 - Modern sticky navbar with scroll-aware active links, command search
   (`/` or `⌘K`), copyable install command, and a mobile menu; responsive from
   mobile to wide desktop
+- **Light/dark theme** with a sun/moon navbar control, persisted in
+  `localStorage` and applied before first paint
 - **`/docs` documentation route**: grouped sections, a sticky section index that
   stays on screen while the notes scroll, live section search, and a mobile
   contents drawer

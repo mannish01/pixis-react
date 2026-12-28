@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CopyButton } from "./interaction";
+import { ThemeToggle } from "./theme-toggle";
 import {
   BookIcon,
   CloseIcon,
@@ -115,7 +116,7 @@ export function SiteHeader({
   return (
     <header
       className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
-        scrolled ? "border-border/70 bg-black/90 shadow-[0_12px_40px_-30px_black]" : "border-transparent bg-black/70"
+        scrolled ? "border-border/70 bg-background shadow-[0_12px_40px_-30px_black]" : "border-transparent bg-background"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -155,6 +156,7 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <button
             type="button"
             onClick={handleSearch}
@@ -216,7 +218,7 @@ export function SiteHeader({
       {open && (
         <div
           id="mobile-menu"
-          className="animate-scale-in border-t border-border bg-black/95 px-4 py-3 backdrop-blur-xl md:hidden"
+          className="animate-scale-in border-t border-border bg-background px-4 py-3 backdrop-blur-xl md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {links.map((link) => {

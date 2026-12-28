@@ -180,7 +180,7 @@ export default function Home() {
   const brandIcon = icons.find((icon) => icon.kind === "brand") ?? null;
 
   return (
-    <div id="top" className="relative min-h-screen bg-black">
+    <div id="top" className="relative min-h-screen bg-background">
       <ScrollProgress />
       <SiteHeader onCopyInstall={copy} onSearch={focusSearch} />
 

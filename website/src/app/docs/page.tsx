@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function DocsPage() {
   return (
-    <div id="top" className="min-h-screen bg-black">
+    <div id="top" className="min-h-screen bg-background">
       <ScrollProgress />
       <DocsHeader />
       <main>

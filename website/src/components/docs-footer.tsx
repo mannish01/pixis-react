@@ -2,7 +2,7 @@ import { ArrowUpRightIcon, LogoMark } from "./icons";
 
 export function DocsFooter() {
   return (
-    <footer className="mt-16 border-t border-border bg-black">
+    <footer className="mt-16 border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

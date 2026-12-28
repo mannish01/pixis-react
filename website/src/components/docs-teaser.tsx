@@ -16,7 +16,7 @@ const topics = [
 
 export function DocsTeaser() {
   return (
-    <section className="border-t border-border bg-black py-20 sm:py-24">
+    <section className="border-t border-border bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
