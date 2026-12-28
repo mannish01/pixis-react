@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
   description:
     "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32. Install the npm package, search, preview, copy, or download any icon.",
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   openGraph: {
     title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:

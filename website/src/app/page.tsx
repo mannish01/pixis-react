@@ -34,7 +34,8 @@ export default function Home() {
     setError(false);
 
     try {
-      const response = await fetch("/icons-manifest.json");
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const response = await fetch(`${basePath}/icons-manifest.json`);
       if (!response.ok) throw new Error("Failed to load icons");
       const data = (await response.json()) as IconEntry[];
       setIcons(data);
