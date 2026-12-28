@@ -99,6 +99,74 @@ function HeroCanvas() {
   );
 }
 
+function HeroShowcase({ icons }: { icons: IconEntry[] }) {
+  const items = icons.slice(0, 3);
+  const primary = items[0] ?? null;
+
+  return (
+    <div className="relative min-w-0">
+      <div className="absolute -inset-6 rounded-[2rem] bg-purple-500/10 blur-2xl" />
+      <div className="relative rounded-[1.75rem] border border-border bg-surface/80 p-2 shadow-[0_30px_80px_-40px_black] backdrop-blur-xl">
+        <div className="flex items-center gap-2 border-b border-border px-2 py-2">
+          <span className="flex gap-1">
+            <span className="size-1.5 rounded-full bg-border-strong" />
+            <span className="size-1.5 rounded-full bg-border-strong" />
+            <span className="size-1.5 rounded-full bg-border-strong" />
+          </span>
+          <span className="ml-1 font-mono text-[10px] text-muted">preview.tsx</span>
+          <span className="ml-auto rounded-md border border-border px-1.5 py-0.5 font-mono text-[9px] text-dim">
+            React
+          </span>
+        </div>
+
+        <div className="relative grid place-items-center overflow-hidden rounded-[1.25rem] bg-black/40 px-4 py-8">
+          <div className="pixel-grid absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
+          <div className="relative flex items-center justify-center gap-5 sm:gap-8">
+            {items.length ? (
+              items.map((icon, index) => {
+                const size = [72, 88, 64][index] ?? 72;
+                return (
+                  <div key={icon.name} className="flex flex-col items-center gap-2">
+                    <span
+                      className="icon-svg text-pink drop-shadow-[0_0_24px_rgba(167,139,250,0.18)]"
+                      style={{ width: `${size}px`, height: `${size}px` }}
+                      dangerouslySetInnerHTML={{ __html: icon.svg }}
+                    />
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                      {icon.name}
+                    </span>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="h-24 w-24 animate-pulse rounded-xl border border-border bg-surface-2" />
+            )}
+          </div>
+          <div className="absolute left-3 top-3 rounded-md border border-border bg-black/60 px-2 py-1 font-mono text-[9px] text-muted">
+            16 × 16
+          </div>
+          <div className="absolute bottom-3 right-3 rounded-md border border-border bg-black/60 px-2 py-1 font-mono text-[9px] text-muted">
+            MIT
+          </div>
+        </div>
+
+        <div className="border-t border-border p-3">
+          <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-muted">
+            <code>{`import { ${primary?.name ?? "AcademicCap"} } from "@mannish01/pixis-react";\n\n<${primary?.name ?? "AcademicCap"} size={32} />`}</code>
+          </pre>
+        </div>
+      </div>
+
+      <div className="absolute -right-3 -top-5 hidden rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-muted sm:block">
+        AcademicCap
+      </div>
+      <div className="absolute -bottom-5 -left-3 hidden rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-muted sm:block">
+        currentColor
+      </div>
+    </div>
+  );
+}
+
 export function Hero({
   featured,
   onSelect,
@@ -113,61 +181,68 @@ export function Hero({
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0">
         <HeroCanvas />
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-pink/10 blur-3xl" />
+        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-purple-500/10 blur-3xl" />
         <div className="pixel-grid absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
       </div>
 
-      <div
-        data-hero-grid
-        className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:pt-24 lg:pb-20"
-      >
-        <div className="max-w-5xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-[11px] font-medium text-muted">
-            <span className="pulse-dot size-1.5 rounded-full bg-pink" />
-            Pixel-art + brand marks · MIT
-            <span className="hidden border-l border-border pl-2 text-dim sm:inline">
-              v0.5.0
-            </span>
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:pt-24 lg:pb-20">
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+          <div className="max-w-xl min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-[11px] font-medium text-muted">
+              <span className="pulse-dot size-1.5 rounded-full bg-pink" />
+              Pixel-art + brand marks · MIT
+              <span className="hidden border-l border-border pl-2 text-dim sm:inline">
+                v0.5.0
+              </span>
+            </div>
+
+            <h1 className="animate-hero mt-5 font-display text-[clamp(2.9rem,6.6vw,5.75rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-foreground">
+              Pixel-perfect
+              <br />
+              icons for <span className="text-pink">React.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              <span className="text-foreground">
+                Every icon starts as a real pixel grid.
+              </span>{" "}
+              A complete npm package of pixel-art icons and pixelated brand
+              marks. Search, preview, copy, or download any icon — then drop it
+              straight into your app.
+            </p>
+
+            <div
+              className="animate-hero mt-8 flex flex-col gap-3 sm:flex-row"
+              style={{ animationDelay: "120ms" }}
+            >
+              <a
+                href="#icons"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-pink px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-pink-hover"
+              >
+                Browse icons
+                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="/docs"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface/60 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-pink/50"
+              >
+                <BookIcon className="size-4 text-pink" />
+                Read docs
+              </a>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <span>493 icons</span>
+              <span className="size-1 rounded-full bg-pink" />
+              <span>React 18+</span>
+              <span className="size-1 rounded-full bg-pink" />
+              <span>MIT</span>
+              <span className="size-1 rounded-full bg-pink" />
+              <span>Zero runtime deps</span>
+            </div>
           </div>
 
-          <h1 className="animate-hero mt-5 font-serif text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.9] tracking-[-0.03em] text-foreground">
-            Pixel-perfect
-            <br />
-            icons for <span className="italic text-pink">React.</span>
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            A complete npm package of pixel-art icons and pixelated brand
-            marks. Search, preview, copy, or download any icon — then drop it
-            straight into your app.
-          </p>
-
-          <div
-            className="animate-hero mt-8 flex flex-col gap-3 sm:flex-row"
-            style={{ animationDelay: "120ms" }}
-          >
-            <a
-              href="#icons"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-pink px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-pink-hover"
-            >
-              Browse icons
-              <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href="/docs"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface/60 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-pink/50"
-            >
-              <BookIcon className="size-4 text-pink" />
-              Read docs
-            </a>
-            <a
-              href="#install"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/40 px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
-            >
-              <TerminalIcon className="size-4 text-pink" />
-              Install package
-            </a>
-          </div>
+          <HeroShowcase icons={icons} />
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -178,7 +253,7 @@ export function Hero({
                 key={icon.name}
                 type="button"
                 onClick={(event) => onSelect(icon, event.currentTarget)}
-                className="glass-panel group flex min-h-[190px] flex-col items-start justify-between rounded-2xl border border-border bg-surface/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-white/30"
+                className="glass-panel group flex min-h-[190px] flex-col items-start justify-between rounded-2xl border border-border bg-surface/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-pink/40"
               >
                 <span className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
                   <span className="size-1 rounded-full bg-pink" />
@@ -215,7 +290,8 @@ export function Hero({
             <span>ESM · CJS · types</span>
           </div>
           <code className="font-mono text-[11px] text-muted">
-            import {"{"} Home {"}"} from "@mannish01/pixis-react"
+            <TerminalIcon className="mr-1 inline size-3 text-pink" />
+            {'import { Home } from "@mannish01/pixis-react"'}
           </code>
         </div>
 

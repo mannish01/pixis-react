@@ -13,8 +13,8 @@ export function InstallSection({
       id="install"
       className="scroll-mt-24 border-t border-border bg-surface/30 py-20 sm:py-24"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div>
+      <div className="mx-auto grid min-w-0 max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.2em] text-pink">
             Installation
           </p>
@@ -30,7 +30,7 @@ export function InstallSection({
             automatically.
           </p>
 
-          <div className="glass-panel backdrop-blur-xl mt-6 flex items-center gap-2 rounded-xl border border-border bg-black/40 p-2 pl-4">
+          <div className="glass-panel min-w-0 backdrop-blur-xl mt-6 flex items-center gap-2 rounded-xl border border-border bg-black/40 p-2 pl-4">
             <span className="font-mono text-sm text-pink">$</span>
             <code className="flex-1 truncate font-mono text-[13px] text-foreground">
               npm install @mannish01/pixis-react
@@ -61,8 +61,8 @@ export function InstallSection({
           </ul>
         </div>
 
-        <div className="space-y-4">
-          <div className="glass-panel backdrop-blur-xl rounded-2xl border border-border bg-surface">
+        <div className="min-w-0 space-y-4">
+          <div className="glass-panel min-w-0 backdrop-blur-xl rounded-2xl border border-border bg-surface">
             <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
               <span className="font-mono text-[11px] text-muted">usage.tsx</span>
               <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-dim">

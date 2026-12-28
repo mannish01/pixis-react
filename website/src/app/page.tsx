@@ -7,6 +7,7 @@ import { Hero } from "@/components/hero";
 import { IconBrowser } from "@/components/icon-browser";
 import { IconMarquee } from "@/components/icon-marquee";
 import { IconModal } from "@/components/icon-modal";
+import { InUse } from "@/components/in-use";
 import { InstallSection } from "@/components/install-section";
 import { DocsTeaser } from "@/components/docs-teaser";
 import { ScrollProgress } from "@/components/interaction";
@@ -176,16 +177,18 @@ export default function Home() {
 
   const pixelIcon =
     icons.find((icon) => icon.name === "AcademicCap") ?? icons[0] ?? null;
+  const brandIcon = icons.find((icon) => icon.kind === "brand") ?? null;
 
   return (
     <div id="top" className="relative min-h-screen bg-black">
       <ScrollProgress />
       <SiteHeader onCopyInstall={copy} onSearch={focusSearch} />
 
-      <main>
+      <main className="min-w-0">
         <Hero featured={featured} onSelect={openIcon} />
         <IconMarquee icons={icons.slice(0, 24)} />
-        <Features pixelIcon={pixelIcon} />
+        <Features pixelIcon={pixelIcon} brandIcon={brandIcon} />
+        <InUse icons={icons} />
         <IconBrowser
           icons={icons}
           loading={loading}

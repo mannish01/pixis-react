@@ -10,9 +10,9 @@
   --color-foreground: #fafafa;
   --color-muted: #a1a1aa;
   --color-dim: #8b8b91;
-  --color-pink: #ffffff;
-  --color-pink-hover: #e4e4e7;
-  --color-pink-soft: rgba(255, 255, 255, 0.10);
+  --color-pink: #a78bfa;
+  --color-pink-hover: #c4b5fd;
+  --color-pink-soft: rgba(167, 139, 250, 0.12);
   --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), "Iowan Old Style", "Palatino Linotype",
@@ -43,8 +43,25 @@ body {
 }
 
 ::selection {
-  background: #ffffff;
+  background: #a78bfa;
   color: #000000;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+@supports (corner-shape: squircle) {
+  :where(*, ::before, ::after) {
+    corner-shape: squircle;
+  }
+
+  [class*="rounded-full"] {
+    corner-shape: round;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -235,6 +252,10 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+.marquee {
+  overflow: hidden;
 }
 
 .marquee-track {
