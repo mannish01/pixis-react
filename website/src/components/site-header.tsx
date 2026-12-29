@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CopyButton } from "./interaction";
 import { ThemeToggle } from "./theme-toggle";
@@ -43,7 +43,10 @@ export function SiteHeader({
   const links = isDocs ? DOCS_LINKS : HOME_LINKS;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [active, setActive] = useState(isDocs ? "docs" : "");
+  const headerRef = useRef<HTMLElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);
@@ -98,11 +101,38 @@ export function SiteHeader({
 
   useEffect(() => {
     setOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSearchOpen(false);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const id = window.setTimeout(() => searchRef.current?.focus(), 20);
+    return () => clearTimeout(id);
+  }, [searchOpen]);
 
   const closeMenu = () => setOpen(false);
 
-  const handleSearch = () => {
+  const runSearch = () => {
     if (isDocs) {
       document
         .getElementById("docs-search")
@@ -115,8 +145,23 @@ export function SiteHeader({
     onSearch?.();
   };
 
+  const submitSearch = () => {
+    setSearchOpen(false);
+    runSearch();
+  };
+
+  const handleSearch = () => {
+    if (searchOpen) {
+      setSearchOpen(false);
+      return;
+    }
+    setSearchOpen(true);
+    window.setTimeout(() => searchRef.current?.focus(), 30);
+  };
+
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
         scrolled ? "border-border/70 bg-background shadow-[0_12px_40px_-30px_black]" : "border-transparent bg-background"
       }`}
@@ -163,6 +208,8 @@ export function SiteHeader({
             type="button"
             onClick={handleSearch}
             aria-label={isDocs ? "Search documentation" : "Search icons"}
+            aria-expanded={searchOpen}
+            aria-controls="header-search-popover"
             className="hidden items-center gap-2 rounded-lg border border-border bg-surface/60 px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground sm:flex"
           >
             <SearchIcon className="size-3.5" />
@@ -176,6 +223,8 @@ export function SiteHeader({
             type="button"
             onClick={handleSearch}
             aria-label={isDocs ? "Search documentation" : "Search icons"}
+            aria-expanded={searchOpen}
+            aria-controls="header-search-popover"
             className="grid size-8 place-items-center rounded-lg border border-border bg-surface/60 text-muted transition-colors hover:border-border-strong hover:text-foreground sm:hidden"
           >
             <SearchIcon className="size-4" />
@@ -216,6 +265,41 @@ export function SiteHeader({
           </div>
         </div>
       </div>
+
+      {searchOpen && (
+        <div
+          id="header-search-popover"
+          className="absolute left-1/2 top-full z-50 w-[min(92vw,26rem)] -translate-x-1/2 pt-3"
+        >
+          <div className="origin-top rounded-2xl border border-border bg-surface/95 p-2 shadow-[0_24px_80px_-30px_black] backdrop-blur-xl animate-scale-in">
+            <div className="flex items-center gap-2 rounded-xl border border-border bg-black/30 px-3 py-2.5 focus-within:border-white/40">
+              <SearchIcon className="size-4 shrink-0 text-dim" />
+              <input
+                ref={searchRef}
+                type="text"
+                placeholder={isDocs ? "Search docs…" : "Search icons…"}
+                aria-label={isDocs ? "Search documentation" : "Search icons"}
+                autoComplete="off"
+                autoFocus
+                className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-dim focus:outline-none"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    submitSearch();
+                  }
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    setSearchOpen(false);
+                  }
+                }}
+              />
+              <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-dim sm:inline">
+                ↵
+              </kbd>
+            </div>
+          </div>
+        </div>
+      )}
 
       {open && (
         <div

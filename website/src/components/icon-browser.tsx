@@ -340,7 +340,7 @@ export function IconBrowser({
                 ref={gridRef}
                 onKeyDown={onGridKeyDown}
                 onPointerMove={onPointerMove}
-                className="mt-3 grid animate-fade-in grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+                className="mt-3 grid animate-skeleton-handoff grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
               >
                 {visible.map((icon, index) => (
                   <IconCard

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PwaRegister } from "../components/pwa-register";
+import { MagneticButtons } from "../components/magnetic-buttons";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -104,6 +105,7 @@ export default function RootLayout({
           }}
         />
         <PwaRegister />
+        <MagneticButtons />
         {children}
       </body>
     </html>
