@@ -22,16 +22,33 @@ const FEATURE_NAMES = [
 ] as const;
 
 export default function Home() {
+  const [initialIcons, setInitialIcons] = useState<IconEntry[]>([]);
   const [icons, setIcons] = useState<IconEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [libraryLoading, setLibraryLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selected, setSelected] = useState<IconEntry | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const libraryLoadedRef = useRef(false);
+  const libraryInFlightRef = useRef(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const loadInitial = useCallback(async () => {
+    try {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const response = await fetch(`${basePath}/initial-icons.json`);
+      if (!response.ok) throw new Error("Failed to load initial icons");
+      const data = (await response.json()) as IconEntry[];
+      setInitialIcons(data);
+    } catch {
+      setInitialIcons([]);
+    }
+  }, []);
+
+  const loadLibrary = useCallback(async () => {
+    if (libraryLoadedRef.current || libraryInFlightRef.current) return;
+    libraryInFlightRef.current = true;
+    setLibraryLoading(true);
     setError(false);
 
     try {
@@ -40,16 +57,60 @@ export default function Home() {
       if (!response.ok) throw new Error("Failed to load icons");
       const data = (await response.json()) as IconEntry[];
       setIcons(data);
+      libraryLoadedRef.current = true;
     } catch {
       setError(true);
     } finally {
-      setLoading(false);
+      libraryInFlightRef.current = false;
+      setLibraryLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    void loadInitial();
+  }, [loadInitial]);
+
+  useEffect(() => {
+    const section = document.getElementById("icons");
+    if (!section) return;
+
+    const maybeLoad = () => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 800) {
+        observer.disconnect();
+        window.removeEventListener("scroll", maybeLoad);
+        window.removeEventListener("wheel", maybeLoad);
+        window.removeEventListener("touchmove", maybeLoad);
+        document.removeEventListener("scroll", maybeLoad, { capture: true });
+        void loadLibrary();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          maybeLoad();
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+
+    observer.observe(section);
+    window.addEventListener("scroll", maybeLoad, { passive: true });
+    window.addEventListener("wheel", maybeLoad, { passive: true });
+    window.addEventListener("touchmove", maybeLoad, { passive: true });
+    document.addEventListener("scroll", maybeLoad, {
+      passive: true,
+      capture: true,
+    });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", maybeLoad);
+      window.removeEventListener("wheel", maybeLoad);
+      window.removeEventListener("touchmove", maybeLoad);
+      document.removeEventListener("scroll", maybeLoad, { capture: true });
+    };
+  }, [loadLibrary]);
 
   useEffect(() => {
     return () => {
@@ -125,11 +186,12 @@ export default function Home() {
   }, []);
 
   const focusSearch = useCallback(() => {
+    void loadLibrary();
     document.getElementById("icons")?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => {
       document.querySelector<HTMLInputElement>("[data-icon-search]")?.focus();
     }, 350);
-  }, []);
+  }, [loadLibrary]);
 
   useEffect(() => {
     if (!selected) return;
@@ -172,12 +234,15 @@ export default function Home() {
   }, [selected, closeModal, focusSearch]);
 
   const featured = FEATURE_NAMES.map((name) =>
-    icons.find((icon) => icon.name === name),
+    initialIcons.find((icon) => icon.name === name),
   ).filter((icon): icon is IconEntry => Boolean(icon));
 
   const pixelIcon =
-    icons.find((icon) => icon.name === "AcademicCap") ?? icons[0] ?? null;
-  const brandIcon = icons.find((icon) => icon.kind === "brand") ?? null;
+    initialIcons.find((icon) => icon.name === "AcademicCap") ??
+    initialIcons[0] ??
+    null;
+  const brandIcon =
+    initialIcons.find((icon) => icon.kind === "brand") ?? null;
 
   return (
     <div id="top" className="relative min-h-screen bg-background">
@@ -186,14 +251,15 @@ export default function Home() {
 
       <main className="min-w-0">
         <Hero featured={featured} onSelect={openIcon} />
-        <IconMarquee icons={icons.slice(0, 24)} />
+        <IconMarquee icons={initialIcons.slice(0, 24)} />
         <Features pixelIcon={pixelIcon} brandIcon={brandIcon} />
-        <InUse icons={icons} />
+        <InUse icons={initialIcons} />
         <IconBrowser
           icons={icons}
-          loading={loading}
+          loading={libraryLoading}
           error={error}
-          onRetry={load}
+          onRetry={loadLibrary}
+          onLoadLibrary={loadLibrary}
           onSelect={openIcon}
         />
         <InstallSection onCopyInstall={copy} />

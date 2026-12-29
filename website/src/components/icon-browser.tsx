@@ -58,12 +58,14 @@ export function IconBrowser({
   loading,
   error,
   onRetry,
+  onLoadLibrary,
   onSelect,
 }: {
   icons: IconEntry[];
   loading: boolean;
   error: boolean;
   onRetry: () => void;
+  onLoadLibrary: () => void;
   onSelect: (icon: IconEntry, trigger?: HTMLElement) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -73,6 +75,7 @@ export function IconBrowser({
   const gridRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(48);
 
   const filters = [
     { value: "all" as Filter, label: "All icons" },
@@ -112,6 +115,7 @@ export function IconBrowser({
 
   useEffect(() => {
     setActiveIndex(0);
+    setVisibleCount(48);
   }, [query, filter]);
 
   useEffect(() => {
@@ -131,7 +135,10 @@ export function IconBrowser({
 
   const focusCard = (index: number) => {
     if (filtered.length === 0) return;
-    const next = Math.max(0, Math.min(filtered.length - 1, index));
+    const next = Math.max(
+      0,
+      Math.min(visibleCount - 1, filtered.length - 1, index),
+    );
     setActiveIndex(next);
     cardRefs.current[next]?.focus();
   };
@@ -145,6 +152,10 @@ export function IconBrowser({
         ? getComputedStyle(gridRef.current).gridTemplateColumns.split(" ").length
         : 1,
     );
+    const lastVisible = Math.max(
+      0,
+      Math.min(visibleCount - 1, filtered.length - 1),
+    );
 
     let next = activeIndex;
     if (event.key === "ArrowRight") next = activeIndex + 1;
@@ -152,7 +163,7 @@ export function IconBrowser({
     else if (event.key === "ArrowDown") next = activeIndex + columns;
     else if (event.key === "ArrowUp") next = activeIndex - columns;
     else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = filtered.length - 1;
+    else if (event.key === "End") next = lastVisible;
     else return;
 
     event.preventDefault();
@@ -173,6 +184,8 @@ export function IconBrowser({
     setFilter("all");
     searchRef.current?.focus();
   };
+
+  const visible = filtered.slice(0, visibleCount);
 
   return (
     <section
@@ -216,6 +229,7 @@ export function IconBrowser({
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search icons…"
                   aria-label="Search icons"
+                  onFocus={() => onLoadLibrary()}
                   className="h-10 w-full rounded-lg border border-border bg-black/30 pl-9 pr-8 text-sm text-foreground placeholder:text-dim backdrop-blur focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/20"
                 />
                 {query ? (
@@ -262,9 +276,7 @@ export function IconBrowser({
                 ? "Loading icons…"
                 : error
                   ? "Couldn't load the manifest."
-                  : filter === "all" && query === ""
-                    ? "Showing all"
-                    : `${filtered.length} shown`}
+                  : `${Math.min(visibleCount, filtered.length)} of ${filtered.length} shown`}
             </p>
             <p className="hidden items-center gap-1.5 sm:flex">
               <kbd className="rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted">
@@ -322,14 +334,15 @@ export function IconBrowser({
                 </button>
               </div>
             ) : (
-              <div
-                key={filter}
+              <>
+                <div
+                  key={filter}
                 ref={gridRef}
                 onKeyDown={onGridKeyDown}
                 onPointerMove={onPointerMove}
                 className="mt-3 grid animate-fade-in grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
               >
-                {filtered.map((icon, index) => (
+                {visible.map((icon, index) => (
                   <IconCard
                     key={icon.name}
                     icon={icon}
@@ -341,6 +354,29 @@ export function IconBrowser({
                   />
                 ))}
               </div>
+
+              {filtered.length > visibleCount && (
+                <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                  <p className="font-mono text-[11px] text-dim">
+                    Showing {Math.min(visibleCount, filtered.length)} of{" "}
+                    {filtered.length}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((value) =>
+                        Math.min(filtered.length, value + 48),
+                      )
+                    }
+                    className="rounded-lg border border-border bg-surface/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-2"
+                  >
+                    {filtered.length - visibleCount <= 48
+                      ? "Show all"
+                      : "Show more"}
+                  </button>
+                </div>
+              )}
+            </>
             )}
           </div>
         </div>

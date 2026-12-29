@@ -1,5 +1,10 @@
-const CACHE = "pixis-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons-manifest.json"];
+const CACHE = "pixis-shell-v2";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./initial-icons.json",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
