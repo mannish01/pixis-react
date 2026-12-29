@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "Documentation — @mannish01/pixis-react",
   description:
     "Documentation for 493 pixel-art icons and brand logos: installation, quick start, API, icon names, pixel rules, color, the browser, build, FAQ, and license.",
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/docs/`,
+  },
 };
 
 export default function DocsPage() {

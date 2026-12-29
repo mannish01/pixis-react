@@ -4,6 +4,8 @@ import { PwaRegister } from "../components/pwa-register";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const metadataBase = new URL("/", process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
+const absolute = (path: string) => new URL(path, metadataBase).toString();
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -38,17 +40,17 @@ export const metadata: Metadata = {
   title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
   description:
     "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32. Install the npm package, search, preview, copy, or download any icon.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: metadataBase,
   openGraph: {
     title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:
       "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32, distributed as a tree-shakable npm package.",
     type: "website",
-    url: `${basePath}/`,
+    url: absolute(`${basePath}/`),
     siteName: "pixis",
     images: [
       {
-        url: `${basePath}/og.png`,
+        url: absolute(`${basePath}/og.png`),
         width: 1200,
         height: 630,
         alt: "pixis — pixel-perfect icons for React",
@@ -60,23 +62,23 @@ export const metadata: Metadata = {
     title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:
       "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos, distributed as a tree-shakable npm package.",
-    images: [`${basePath}/og.png`],
+    images: [absolute(`${basePath}/og.png`)],
   },
   alternates: {
-    canonical: `${basePath}/`,
+    canonical: absolute(`${basePath}/`),
   },
   robots: {
     index: true,
     follow: true,
   },
-  manifest: `${basePath}/manifest.webmanifest`,
+  manifest: absolute(`${basePath}/manifest.webmanifest`),
   applicationName: "pixis",
   icons: {
     icon: [
-      { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
-      { url: `${basePath}/icon-192.png`, sizes: "192x192", type: "image/png" },
+      { url: absolute(`${basePath}/favicon.svg`), type: "image/svg+xml" },
+      { url: absolute(`${basePath}/icon-192.png`), sizes: "192x192", type: "image/png" },
     ],
-    apple: `${basePath}/apple-touch-icon.png`,
+    apple: absolute(`${basePath}/apple-touch-icon.png`),
   },
   other: {
     "mobile-web-app-capable": "yes",
