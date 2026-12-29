@@ -36,6 +36,19 @@ export function LogoMark({ className }: IconProps) {
   );
 }
 
+export function StarIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="m12 2.6 2.85 6.1 6.7.9-4.9 4.6 1.35 6.7L12 17.3l-5.95 3.6L7.3 14.2 2.4 9.6l6.7-.9L12 2.6Z" />
+    </svg>
+  );
+}
+
 export function SearchIcon({ className }: IconProps) {
   return (
     <svg

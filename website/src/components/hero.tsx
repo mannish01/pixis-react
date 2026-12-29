@@ -9,6 +9,7 @@ import {
   TerminalIcon,
 } from "./icons";
 import { internalPath } from "@/lib/base-path";
+import { GitHubStarButton } from "./github-star";
 
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -187,6 +188,10 @@ export function Hero({
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:pt-24 lg:pb-20">
+        <div className="mb-8 flex justify-center">
+          <GitHubStarButton />
+        </div>
+
         <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
           <div className="max-w-xl min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-[11px] font-medium text-muted">
