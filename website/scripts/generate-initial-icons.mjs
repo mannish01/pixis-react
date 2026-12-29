@@ -20,13 +20,16 @@ const source = [
 const findNames = [
   ...source.matchAll(/find\(["']([^"']+)["']\)/g),
 ].map((match) => match[1]);
+const dataIconNames = [
+  ...source.matchAll(/\bicon:\s*["']([^"']+)["']/g),
+].map((match) => match[1]);
 
 const featureBlock = source.match(/FEATURE_NAMES\s*=\s*\[(.*?)\]/s)?.[1];
 const featureNames = [
   ...(featureBlock?.matchAll(/["']([^"']+)["']/g) ?? []),
 ].map((match) => match[1]);
 
-const used = new Set([...findNames, ...featureNames]);
+const used = new Set([...findNames, ...dataIconNames, ...featureNames]);
 
 const firstBrand = icons.find((icon) => icon.kind === "brand");
 const selected = new Set([
