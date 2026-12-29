@@ -146,7 +146,11 @@ export function InUse({ icons }: { icons: IconEntry[] }) {
             </div>
           </Mockup>
 
-          <Mockup title="Tab bars" body="Tabs that feel tapped.">
+          <Mockup
+            title="Tab bars"
+            body="Tabs that feel tapped."
+            className="lg:col-span-2"
+          >
             <div className="flex w-full max-w-[300px] items-center justify-around rounded-xl border border-border bg-surface px-2 py-2.5">
               {TABS.map((item, index) => (
                 <div
@@ -162,7 +166,11 @@ export function InUse({ icons }: { icons: IconEntry[] }) {
             </div>
           </Mockup>
 
-          <Mockup title="Buttons" body="Actions that show what they do.">
+          <Mockup
+            title="Buttons"
+            body="Actions that show what they do."
+            className="lg:col-span-2"
+          >
             <div className="flex flex-wrap items-center justify-center gap-2">
               {ACTIONS.map((action) => (
                 <span
@@ -180,7 +188,11 @@ export function InUse({ icons }: { icons: IconEntry[] }) {
             </div>
           </Mockup>
 
-          <Mockup title="Media" body="Controls with a little life.">
+          <Mockup
+            title="Media"
+            body="Controls with a little life."
+            className="lg:col-span-2"
+          >
             <div className="w-full max-w-[320px] rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-lg bg-pink-soft text-pink">
@@ -209,7 +221,7 @@ export function InUse({ icons }: { icons: IconEntry[] }) {
           <Mockup
             title="Commerce"
             body="Every step of a checkout, confirmed."
-            className="lg:col-span-7"
+            className="lg:col-span-6"
           >
             <div className="w-full max-w-[360px] rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center gap-2">

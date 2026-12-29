@@ -134,7 +134,7 @@ export function Features({
             </div>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5">
+          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5 lg:col-span-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
               Two mark systems
             </p>
@@ -160,7 +160,7 @@ export function Features({
             </div>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5">
+          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5 lg:col-span-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
               One lookup
             </p>
@@ -179,7 +179,7 @@ export function Features({
             </div>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5">
+          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5 lg:col-span-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
               Copy + download
             </p>
@@ -196,7 +196,7 @@ export function Features({
             </p>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5">
+          <Reveal className="rounded-2xl border border-border bg-surface/30 p-5 lg:col-span-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
               React 18+ · MIT
             </p>
