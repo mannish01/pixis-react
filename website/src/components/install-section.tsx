@@ -1,13 +1,23 @@
 "use client";
 
+import { useState } from "react";
+
 import { CheckIcon } from "./icons";
 import { CopyButton } from "./interaction";
 
-export function InstallSection({
-  onCopyInstall,
-}: {
+const PACKAGE_MANAGERS = [
+  { id: "npm", label: "npm", command: "npm install @mannish01/pixis-react" },
+  { id: "pnpm", label: "pnpm", command: "pnpm add @mannish01/pixis-react" },
+  { id: "yarn", label: "yarn", command: "yarn add @mannish01/pixis-react" },
+  { id: "bun", label: "bun", command: "bun add @mannish01/pixis-react" },
+];
+
+export function InstallSection({ onCopyInstall }: {
   onCopyInstall: (text: string, message: string) => Promise<boolean>;
 }) {
+  const [packageManager, setPackageManager] =
+    useState<(typeof PACKAGE_MANAGERS)[number]>(PACKAGE_MANAGERS[0]);
+  const command = packageManager.command;
   return (
     <section
       id="install"
@@ -30,14 +40,32 @@ export function InstallSection({
             automatically.
           </p>
 
-          <div className="glass-panel min-w-0 backdrop-blur-xl mt-6 flex items-center gap-2 rounded-xl border border-border bg-black/40 p-2 pl-4">
+          <div className="mt-6 flex flex-wrap gap-1" role="group" aria-label="Package manager">
+            {PACKAGE_MANAGERS.map((manager) => (
+              <button
+                key={manager.id}
+                type="button"
+                onClick={() => setPackageManager(manager)}
+                aria-pressed={packageManager.id === manager.id}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs transition-colors ${
+                  packageManager.id === manager.id
+                    ? "border-white bg-white text-black"
+                    : "border-border bg-transparent text-muted hover:border-border-strong hover:text-foreground"
+                }`}
+              >
+                {manager.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="glass-panel min-w-0 backdrop-blur-xl mt-3 flex items-center gap-2 rounded-xl border border-border bg-black/40 p-2 pl-4">
             <span className="font-mono text-sm text-pink">$</span>
             <code className="flex-1 truncate font-mono text-[13px] text-foreground">
-              npm install @mannish01/pixis-react
+              {command}
             </code>
             <CopyButton
               onCopy={onCopyInstall}
-              text="npm install @mannish01/pixis-react"
+              text={command}
               message="Install command copied"
               className="inline-flex items-center gap-1.5 rounded-lg bg-pink-soft px-2.5 py-1.5 text-xs font-medium text-pink transition-colors hover:bg-pink/20"
             >

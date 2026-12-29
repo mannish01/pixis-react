@@ -23,20 +23,75 @@ export function IconModal({
   onCopy: (text: string, message: string) => Promise<boolean>;
   onDownload: (icon: IconEntry) => void;
 }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const viewBox = viewBoxOf(icon.svg);
   const viewBoxSize = viewBox.split(/\s+/).pop();
   const iconSize = icon.size ?? (viewBoxSize === "32" ? 32 : viewBoxSize === "24" ? 24 : 16);
   const isBrand = icon.kind === "brand" || iconSize === 32;
-  const scale = (160 / iconSize).toFixed(1).replace(/\.0$/, "");
   const [color, setColor] = useState("#ffffff");
+  const [previewSize, setPreviewSize] = useState(iconSize);
+  const previewSizes = Array.from(
+    new Set([16, 24, 32, 48, 64, iconSize]),
+  ).sort((left, right) => left - right);
   const usage = usageSource(icon, color);
   const iconUsage = iconUsageSource(icon, color);
   const component = componentSource(icon);
 
   useEffect(() => {
-    closeRef.current?.focus();
-  }, []);
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const modal = modalRef.current;
+    const focusable = modal
+      ? Array.from(
+          modal.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((element) => element.offsetParent !== null)
+      : [];
+
+    focusable[0]?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const items = modal
+        ? Array.from(
+            modal.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          ).filter((element) => element.offsetParent !== null)
+        : [];
+
+      if (items.length === 0) {
+        event.preventDefault();
+        modal?.focus();
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown, true);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown, true);
+      previouslyFocused?.focus();
+    };
+  }, [onClose]);
 
   return (
     <div
@@ -46,9 +101,11 @@ export function IconModal({
       }}
     >
       <div
+        ref={modalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="icon-modal-title"
+        tabIndex={-1}
         className="glass-panel backdrop-blur-xl modal-panel flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-surface sm:max-w-4xl sm:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 sm:px-5">
@@ -67,7 +124,6 @@ export function IconModal({
             </p>
           </div>
           <button
-            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close icon preview"
@@ -82,13 +138,17 @@ export function IconModal({
             <div className="pixel-grid pointer-events-none absolute inset-0 opacity-60" />
             <div className="glass-panel backdrop-blur-xl relative grid size-56 place-items-center rounded-xl border border-border bg-surface/60 p-6">
               <span
-                className="icon-svg h-40 w-40 text-pink"
-                style={{ color }}
+                className="icon-svg text-pink"
+                style={{ color, width: `${previewSize}px`, height: `${previewSize}px` }}
                 dangerouslySetInnerHTML={{ __html: icon.svg }}
               />
             </div>
             <span className="absolute bottom-3 left-3 rounded border border-border bg-surface/80 px-2 py-1 font-mono text-[10px] text-dim">
-              160 px · {scale}×
+              {previewSize} px ·{" "}
+              {(previewSize / iconSize)
+                .toFixed(previewSize % iconSize === 0 ? 0 : 1)
+                .replace(/\.0$/, "")}
+              ×
             </span>
           </div>
 
@@ -115,6 +175,27 @@ export function IconModal({
               >
                 Reset
               </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-dim">
+                Preview
+              </span>
+              {previewSizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => setPreviewSize(size)}
+                  aria-pressed={previewSize === size}
+                  className={`min-w-8 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
+                    previewSize === size
+                      ? "border-white bg-white text-black"
+                      : "border-border bg-surface/40 text-muted hover:border-border-strong hover:text-foreground"
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
             </div>
 
             <div>

@@ -44,6 +44,30 @@ export const metadata: Metadata = {
     description:
       "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32, distributed as a tree-shakable npm package.",
     type: "website",
+    url: `${basePath}/`,
+    siteName: "pixis",
+    images: [
+      {
+        url: `${basePath}/og.png`,
+        width: 1200,
+        height: 630,
+        alt: "pixis — pixel-perfect icons for React",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
+    description:
+      "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos, distributed as a tree-shakable npm package.",
+    images: [`${basePath}/og.png`],
+  },
+  alternates: {
+    canonical: `${basePath}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   manifest: `${basePath}/manifest.webmanifest`,
   applicationName: "pixis",

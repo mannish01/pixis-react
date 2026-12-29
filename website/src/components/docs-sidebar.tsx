@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DOC_GROUPS, DOC_SECTIONS } from "@/lib/docs";
+import { DOC_GROUPS, DOC_LAST_UPDATED, DOC_SECTIONS, DOC_VERSION } from "@/lib/docs";
 
 import { internalPath } from "@/lib/base-path";
 
@@ -102,7 +102,7 @@ export function DocsSidebar() {
               </p>
             </div>
             <span className="rounded-md border border-border px-1.5 py-1 font-mono text-[10px] text-dim">
-              v0.5.0
+              {DOC_VERSION}
             </span>
           </div>
 
@@ -153,6 +153,25 @@ export function DocsSidebar() {
             <p className="mt-2 px-2 text-[10px] leading-relaxed text-dim">
               493 icons · 177 brand logos · 0 runtime deps
             </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-[10px] text-dim">
+              <span>Last updated {DOC_LAST_UPDATED}</span>
+              <a
+                href="https://github.com/mannish01/pixis-react/releases"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                Changelog
+              </a>
+              <a
+                href="https://github.com/mannish01/pixis-react/issues/new?labels=icon+request"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-foreground"
+              >
+                Request an icon
+              </a>
+            </div>
           </div>
         </div>
       </aside>

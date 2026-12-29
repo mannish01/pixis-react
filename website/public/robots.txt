@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mannish01.github.io/pixis-react/sitemap.xml

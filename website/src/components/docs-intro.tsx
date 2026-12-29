@@ -1,4 +1,5 @@
 import { BookIcon } from "@/components/icons";
+import { DOC_LAST_UPDATED, DOC_VERSION } from "@/lib/docs";
 
 const quickLinks = [
   { href: "#installation", label: "Install" },
@@ -16,7 +17,7 @@ export function DocsIntro() {
       <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-pink">
-            Documentation · v0.5.0
+            Documentation · {DOC_VERSION}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
             Build with pixel-perfect icons.
@@ -38,6 +39,9 @@ export function DocsIntro() {
             </span>
             <span className="rounded-md border border-border bg-surface-2 px-2 py-1">
               MIT
+            </span>
+            <span className="rounded-md border border-border bg-surface-2 px-2 py-1">
+              Updated {DOC_LAST_UPDATED}
             </span>
           </div>
         </div>

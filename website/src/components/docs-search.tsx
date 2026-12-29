@@ -1,14 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DOC_SECTIONS } from "@/lib/docs";
 
 function normalize(value: string) {
   return value.toLowerCase().replace(/[-_]+/g, " ").trim();
 }
 
+function Highlight({ text, query }: { text: string; query: string }) {
+  const search = query.trim().toLowerCase();
+  if (!search) return <>{text}</>;
+
+  const index = text.toLowerCase().indexOf(search);
+  if (index === -1) return <>{text}</>;
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <mark className="rounded bg-pink/20 text-foreground">
+        {text.slice(index, index + search.length)}
+      </mark>
+      {text.slice(index + search.length)}
+    </>
+  );
+}
+
 export function DocsSearch() {
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const results = useMemo(() => {
+    const search = normalize(query.trim());
+    if (!search) return [];
+    return DOC_SECTIONS.filter((section) =>
+      `${section.title} ${section.description} ${section.search}`
+        .toLowerCase()
+        .includes(search),
+    ).slice(0, 6);
+  }, [query]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.isContentEditable;
+
+      if (event.key === "/" && !typing) {
+        event.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+        return;
+      }
+
+      if (event.key === "Escape" && query) {
+        setQuery("");
+        inputRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [query]);
 
   useEffect(() => {
     const search = normalize(query);
@@ -41,6 +95,7 @@ export function DocsSearch() {
         </label>
         <input
           id="docs-search"
+          ref={inputRef}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -91,6 +146,55 @@ export function DocsSearch() {
         </span>
         <span>Try “pixel”, “brand”, or “install”.</span>
       </div>
+
+      {query.trim() && (
+        <div className="mt-2 overflow-hidden rounded-xl border border-border bg-surface/80">
+          <div className="border-b border-border px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-dim">
+            {results.length} {results.length === 1 ? "section" : "sections"}
+          </div>
+          {results.length > 0 ? (
+            <div className="max-h-72 overflow-y-auto">
+              {results.map((section) => (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => {
+                    const id = section.id;
+                    setQuery("");
+                    window.setTimeout(() => {
+                      const element = document.getElementById(id);
+                      if (!element) return;
+                      const top =
+                        element.getBoundingClientRect().top +
+                        window.scrollY -
+                        90;
+                      window.scrollTo({ top, behavior: "instant" });
+                      element.scrollIntoView({ behavior: "instant", block: "start" });
+                    }, 150);
+                  }}
+                  className="flex w-full flex-col items-start gap-0.5 border-b border-border/70 px-3 py-2.5 text-left transition-colors last:border-0 hover:bg-white/5"
+                >
+                  <span className="text-xs font-medium text-foreground">
+                    <Highlight text={section.title} query={query} />
+                  </span>
+                  <span className="text-[11px] text-muted">
+                    <Highlight text={section.description} query={query} />
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-dim">
+                    {section.group}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="px-3 py-4 text-xs text-muted">
+              No sections match that search. Try a broader term like “icons”,
+              “color”, or “build”.
+            </p>
+          )}
+        </div>
+      )}
+
       <div
         id="docs-empty"
         hidden

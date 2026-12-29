@@ -1,6 +1,14 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from "react";
+import {
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { filterIcons, type IconEntry } from "@/lib/icon-code";
 import { CloseIcon, PlusIcon, SearchIcon } from "./icons";
 
@@ -8,15 +16,26 @@ type Filter = "all" | "pixel" | "brand";
 
 function IconCard({
   icon,
+  index,
+  active,
+  registerRef,
+  onFocusIndex,
   onSelect,
 }: {
   icon: IconEntry;
+  index: number;
+  active: boolean;
+  registerRef: (element: HTMLButtonElement | null) => void;
+  onFocusIndex: (index: number) => void;
   onSelect: (icon: IconEntry, trigger?: HTMLElement) => void;
 }) {
   return (
     <button
+      ref={registerRef}
       type="button"
       data-spotlight
+      tabIndex={active ? 0 : -1}
+      onFocus={() => onFocusIndex(index)}
       onClick={(event) => onSelect(icon, event.currentTarget)}
       className="card-spotlight group relative flex flex-col items-center gap-2.5 rounded-xl border border-border bg-surface px-3 py-4 text-center transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-2"
     >
@@ -51,6 +70,9 @@ export function IconBrowser({
   const [filter, setFilter] = useState<Filter>("all");
   const deferredQuery = useDeferredValue(query);
   const searchRef = useRef<HTMLInputElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const filters = [
     { value: "all" as Filter, label: "All icons" },
@@ -65,6 +87,77 @@ export function IconBrowser({
       filter === "brand" ? icon.kind === "brand" : icon.kind !== "brand",
     );
   }, [icons, deferredQuery, filter]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const nextQuery = params.get("q") ?? "";
+    const nextFilter = params.get("kind");
+
+    setQuery(nextQuery);
+    setFilter(nextFilter === "pixel" || nextFilter === "brand" ? nextFilter : "all");
+
+    const onPopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      setQuery(params.get("q") ?? "");
+      setFilter(
+        params.get("kind") === "pixel" || params.get("kind") === "brand"
+          ? (params.get("kind") as Filter)
+          : "all",
+      );
+    };
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, filter]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+
+    if (filter !== "all") url.searchParams.set("kind", filter);
+    else url.searchParams.delete("kind");
+
+    window.history.replaceState(null, "", url);
+  }, [query, filter]);
+
+  const setCardRef = (index: number) => (element: HTMLButtonElement | null) => {
+    cardRefs.current[index] = element;
+  };
+
+  const focusCard = (index: number) => {
+    if (filtered.length === 0) return;
+    const next = Math.max(0, Math.min(filtered.length - 1, index));
+    setActiveIndex(next);
+    cardRefs.current[next]?.focus();
+  };
+
+  const onGridKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (filtered.length === 0) return;
+
+    const columns = Math.max(
+      1,
+      gridRef.current
+        ? getComputedStyle(gridRef.current).gridTemplateColumns.split(" ").length
+        : 1,
+    );
+
+    let next = activeIndex;
+    if (event.key === "ArrowRight") next = activeIndex + 1;
+    else if (event.key === "ArrowLeft") next = activeIndex - 1;
+    else if (event.key === "ArrowDown") next = activeIndex + columns;
+    else if (event.key === "ArrowUp") next = activeIndex - columns;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = filtered.length - 1;
+    else return;
+
+    event.preventDefault();
+    focusCard(next);
+  };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;
@@ -230,12 +323,22 @@ export function IconBrowser({
               </div>
             ) : (
               <div
-                key={`${deferredQuery}-${filter}`}
+                key={filter}
+                ref={gridRef}
+                onKeyDown={onGridKeyDown}
                 onPointerMove={onPointerMove}
                 className="mt-3 grid animate-fade-in grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
               >
-                {filtered.map((icon) => (
-                  <IconCard key={icon.name} icon={icon} onSelect={onSelect} />
+                {filtered.map((icon, index) => (
+                  <IconCard
+                    key={icon.name}
+                    icon={icon}
+                    index={index}
+                    active={activeIndex === index}
+                    registerRef={setCardRef(index)}
+                    onFocusIndex={setActiveIndex}
+                    onSelect={onSelect}
+                  />
                 ))}
               </div>
             )}

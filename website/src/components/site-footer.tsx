@@ -19,6 +19,10 @@ export function SiteFooter() {
               Pixel-art icons for React plus pixelated brand-logo marks, all
               monochrome and ready to drop into an app.
             </p>
+            <p className="mt-3 max-w-xs text-[11px] leading-relaxed text-dim">
+              Brand logos are trademarks of their respective owners and are used
+              for identification. See the license for details.
+            </p>
             <PwaInstall />
           </div>
 
@@ -47,6 +51,16 @@ export function SiteFooter() {
                   Install
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://github.com/mannish01/pixis-react/issues/new?labels=icon+request"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-foreground"
+                >
+                  Request an icon
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -57,6 +71,39 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li className="font-mono text-[12px] text-foreground">
                 npm install @mannish01/pixis-react
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mannish01/pixis-react"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                >
+                  GitHub
+                  <ArrowUpRightIcon className="size-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.npmjs.com/package/@mannish01/pixis-react"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                >
+                  npm
+                  <ArrowUpRightIcon className="size-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mannish01/pixis-react/blob/main/LICENSE"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                >
+                  License (MIT)
+                  <ArrowUpRightIcon className="size-3" />
+                </a>
               </li>
               <li>
                 <a

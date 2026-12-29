@@ -5,6 +5,9 @@ export const DOC_GROUPS = [
   "More",
 ] as const;
 
+export const DOC_VERSION = "v0.5.0";
+export const DOC_LAST_UPDATED = "December 29, 2026";
+
 export type DocGroup = (typeof DOC_GROUPS)[number];
 
 export type DocSection = {
