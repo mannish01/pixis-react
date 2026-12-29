@@ -187,7 +187,7 @@ export function Hero({
         <div className="pixel-grid absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:pt-32 lg:pb-20">
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8 lg:pt-10 lg:pb-20">
         <div className="mb-6 flex justify-center">
           <GitHubStarButton />
         </div>

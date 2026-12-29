@@ -169,7 +169,7 @@ export function SiteHeader({
             (scrolled
               ? "border-border/70 bg-background shadow-[0_12px_40px_-30px_black]"
               : "border-transparent bg-background")
-          : "pointer-events-none absolute inset-x-0 top-0 z-40"
+          : `pointer-events-none sticky top-0 z-40 transition-colors ${scrolled ? "bg-background/80 backdrop-blur-xl" : "bg-transparent"}`
       }`}
     >
       <div
