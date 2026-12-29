@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, LogoMark } from "./icons";
+import { ArrowUpRightIcon } from "./icons";
+import { ReactLogo } from "./react-logo";
 import { PwaInstall } from "./pwa-install";
 
 import { internalPath } from "@/lib/base-path";
@@ -10,7 +11,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <a href="#top" className="flex items-center gap-2.5">
-              <LogoMark />
+              <ReactLogo />
               <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
                 pixis
               </span>

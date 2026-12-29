@@ -7,11 +7,11 @@ import { ThemeToggle } from "./theme-toggle";
 import {
   BookIcon,
   CloseIcon,
-  LogoMark,
   MenuIcon,
   SearchIcon,
   TerminalIcon,
 } from "./icons";
+import { ReactLogo } from "./react-logo";
 
 import { internalPath } from "@/lib/base-path";
 
@@ -123,7 +123,7 @@ export function SiteHeader({
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="#top" className="group flex items-center gap-2.5" onClick={closeMenu}>
-          <LogoMark className="transition-transform duration-300 group-hover:scale-110" />
+          <ReactLogo className="transition-transform duration-300 group-hover:scale-110" />
           <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
             pixis
           </span>
