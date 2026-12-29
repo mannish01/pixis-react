@@ -40,6 +40,7 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const isDocs = variant === "docs" || Boolean(pathname?.startsWith("/docs"));
+  const integrated = !isDocs;
   const links = isDocs ? DOCS_LINKS : HOME_LINKS;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -162,11 +163,20 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
-        scrolled ? "border-border/70 bg-background shadow-[0_12px_40px_-30px_black]" : "border-transparent bg-background"
+      className={`${
+        isDocs
+          ? "sticky top-0 z-40 border-b backdrop-blur-xl transition-colors " +
+            (scrolled
+              ? "border-border/70 bg-background shadow-[0_12px_40px_-30px_black]"
+              : "border-transparent bg-background")
+          : "pointer-events-none absolute inset-x-0 top-0 z-40"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 ${
+          isDocs ? "h-16" : "pointer-events-auto py-4"
+        }`}
+      >
         <a href="#top" className="group flex items-center gap-2.5" onClick={closeMenu}>
           <LogoMark className="transition-transform duration-300 group-hover:scale-110" />
           <span className="font-mono text-[13px] font-medium tracking-[-0.02em] text-foreground">
@@ -178,7 +188,13 @@ export function SiteHeader({
         </a>
 
         <nav className="hidden md:block" aria-label="Sections">
-          <div className="flex items-center gap-1 rounded-full border border-border/70 bg-surface/40 p-1">
+          <div
+            className={`flex items-center gap-1 ${
+              isDocs
+                ? "rounded-full border border-border/70 bg-surface/40 p-1"
+                : ""
+            }`}
+          >
             {links.map((link) => {
               const isActive = isDocs
                 ? link.href === "/docs"
@@ -269,7 +285,7 @@ export function SiteHeader({
       {searchOpen && (
         <div
           id="header-search-popover"
-          className="absolute left-1/2 top-full z-50 w-[min(92vw,26rem)] -translate-x-1/2 pt-3"
+          className="pointer-events-auto absolute left-1/2 top-full z-50 w-[min(92vw,26rem)] -translate-x-1/2 pt-3"
         >
           <div className="origin-top rounded-2xl border border-border bg-surface/95 p-2 shadow-[0_24px_80px_-30px_black] backdrop-blur-xl animate-scale-in">
             <div className="flex items-center gap-2 rounded-xl border border-border bg-black/30 px-3 py-2.5 focus-within:border-white/40">
@@ -304,7 +320,7 @@ export function SiteHeader({
       {open && (
         <div
           id="mobile-menu"
-          className="animate-scale-in border-t border-border bg-background px-4 py-3 backdrop-blur-xl md:hidden"
+          className="pointer-events-auto animate-scale-in border-t border-border bg-background px-4 py-3 backdrop-blur-xl md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {links.map((link) => {
