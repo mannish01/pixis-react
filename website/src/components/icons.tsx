@@ -155,17 +155,22 @@ export function MenuIcon({ className }: IconProps) {
 export function ArrowRightIcon({ className }: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      shapeRendering="crispEdges"
       className={className}
       aria-hidden="true"
     >
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
+      <rect x="8" y="3" width="2" height="1" />
+      <rect x="9" y="4" width="2" height="1" />
+      <rect x="10" y="5" width="2" height="1" />
+      <rect x="11" y="6" width="2" height="1" />
+      <rect x="2" y="7" width="12" height="1" />
+      <rect x="2" y="8" width="12" height="1" />
+      <rect x="11" y="9" width="2" height="1" />
+      <rect x="10" y="10" width="2" height="1" />
+      <rect x="9" y="11" width="2" height="1" />
+      <rect x="8" y="12" width="2" height="1" />
     </svg>
   );
 }
@@ -173,17 +178,24 @@ export function ArrowRightIcon({ className }: IconProps) {
 export function ArrowUpRightIcon({ className }: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      shapeRendering="crispEdges"
       className={className}
       aria-hidden="true"
     >
-      <path d="M7 17 17 7" />
-      <path d="M8 7h9v9" />
+      <rect x="5" y="4" width="7" height="1" />
+      <rect x="9" y="5" width="3" height="1" />
+      <rect x="8" y="6" width="4" height="1" />
+      <rect x="7" y="7" width="3" height="1" />
+      <rect x="11" y="7" width="1" height="1" />
+      <rect x="6" y="8" width="3" height="1" />
+      <rect x="11" y="8" width="1" height="1" />
+      <rect x="5" y="9" width="3" height="1" />
+      <rect x="11" y="9" width="1" height="1" />
+      <rect x="4" y="10" width="3" height="1" />
+      <rect x="11" y="10" width="1" height="1" />
+      <rect x="4" y="11" width="2" height="1" />
     </svg>
   );
 }
