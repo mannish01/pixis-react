@@ -42,6 +42,7 @@ function cleanTagAttrs(attrs) {
 function svgToComponent(filePath) {
   const base = path.basename(filePath, ".svg");
   const name = pascalCase(base);
+  const isColor = /Color$/.test(base);
   let svg = fs.readFileSync(filePath, "utf8");
 
   // Strip XML declaration
@@ -63,12 +64,18 @@ function svgToComponent(filePath) {
     .replace(/<\/svg>\s*$/, "")
     .trim();
 
-  // Pixel-ify inner elements: force currentColor fill, drop stroke
-  const processedInner = inner
-    .replace(/\sfill=["'][^"']*["']/gi, ' fill="currentColor"')
-    .replace(/\sstroke=["'][^"']*["']/gi, "")
-    .replace(/\sfill-rule=["'][^"']*["']/gi, "")
-    .replace(/\sclip-rule=["'][^"']*["']/gi, "");
+  // Pixel-ify inner elements: force currentColor fill for monochrome marks,
+  // but preserve the native palette for color variants.
+  const processedInner = isColor
+    ? inner
+        .replace(/\sstroke=["'][^"']*["']/gi, "")
+        .replace(/\sfill-rule=["'][^"']*["']/gi, "")
+        .replace(/\sclip-rule=["'][^"']*["']/gi, "")
+    : inner
+        .replace(/\sfill=["'][^"']*["']/gi, ' fill="currentColor"')
+        .replace(/\sstroke=["'][^"']*["']/gi, "")
+        .replace(/\sfill-rule=["'][^"']*["']/gi, "")
+        .replace(/\sclip-rule=["'][^"']*["']/gi, "");
 
   const component = `import { SVGProps } from "react";
 

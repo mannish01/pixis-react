@@ -1,9 +1,10 @@
 # @mannish01/pixis-react website
 
-A dark editorial showcase for the **Pixis React** library — 493
+A dark editorial showcase for the **Pixis React** library — 575
 icons on a strict grid, with glassy black surfaces and white type: 316 pixel-art
-icons at 16×16 plus 177 monochrome pixelated brand logos at 32×32 (24 editing
-apps, 24 developer tools, 129 domains/services). Search, preview, copy code, or
+icons at 16×16 plus 218 monochrome pixelated brand marks and 41 brand-color
+variants at 32×32 (24 editing apps, 44 developer tools, 145 domains/services, and
+5 messaging tools). Search, preview, copy code, or
 download any SVG. Switch to light with the sun/moon button in the navbar; the
 choice is remembered on this device.
 
@@ -36,9 +37,10 @@ desktop use the browser menu → Install app.
 
 ## Features
 
-- **493 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,
-  plus 177 pixelated monochrome brand logos from Simple Icons (CC0-1.0) at 32×32
-  (24 editing apps, 24 developer tools, 129 domains/services)
+- **575 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,
+  plus 218 monochrome brand marks from Simple Icons (CC0-1.0) and Devicons (MIT)
+  at 32×32 (24 editing apps, 44 developer tools, 145 domains/services, and
+  5 messaging tools), plus 41 Devicons color variants with native palettes
 - Asymmetrical hero: Instrument Serif headline, mono wordmark, live code specimen,
   and floating icon previews
 - Icon marquee, scroll reveals, count-up stats, and restrained motion
@@ -75,13 +77,17 @@ numbers or acronyms (`Bars2`, `XMark`) resolve correctly.
 
 ## Pixel art pipeline
 
-Icons are true 16×16 pixel art generated from the Heroicons sources, and the 177 brand logos (24 editing, 24 developer, 129 domains/services) are 32×32 pixel art generated from Simple Icons:
+Icons are true 16×16 pixel art generated from the Heroicons sources. The 218
+monochrome brand marks are 32×32 pixel art generated from Simple Icons and
+Devicons monochrome exports; the 41 color variants are generated from Devicons
+color exports with their palettes preserved:
 
 ```bash
 cd ../icons
 python3 scripts/pixelate.py --backup   # rsvg-convert + Pillow, 16×16
 python3 scripts/pixelate.py --size 32 --input assets/brands-src/svg \
-  --output assets/brands/svg  # 32×32 brand logos
+  --output assets/brands/svg  # 32×32 monochrome brand marks
+python3 scripts/pixelate_color.py <source.svg> <name>Color.svg  # color variant
 npm run build:icons
 npm run build
 ```
@@ -99,12 +105,14 @@ The website is a showcase; the installable package lives in `../icons`:
 ```bash
 cd ../icons
 npm run build        # tsup: CJS + ESM + type declarations
-npm pack             # creates mannish01-pixis-react-0.5.0.tgz
+npm pack             # creates mannish01-pixis-react-0.6.0.tgz
 ```
 
-The package exposes 493 icons plus the `Icon` wrapper (`name="arrow-down"` or
+The package exposes 575 icons plus the `Icon` wrapper (`name="arrow-down"` or
 `name="ArrowDown"`), with working `dist/index.js` and `dist/index.mjs` entry
-points. Brand logos are 32×32 pixel-art marks (177, including 129 domain/service logos); pixel icons are 16×16.
+points. Monochrome brand marks are 32×32 pixel-art marks (218, including 145
+domain/service logos and 5 messaging tools); the 41 color variants carry native
+palettes; pixel icons are 16×16.
 
 ## Build for production
 
@@ -115,6 +123,6 @@ npm start
 
 ## License
 
-Pixel icons sourced from Heroicons (MIT). Brand logos from Simple Icons
-(CC0-1.0); brand names and logos remain trademarks of their respective owners.
-Website and package code are MIT.
+Pixel icons sourced from Heroicons (MIT). Brand marks from Simple Icons
+(CC0-1.0) and Devicons (MIT); brand names and logos remain trademarks of their
+respective owners. Website and package code are MIT.

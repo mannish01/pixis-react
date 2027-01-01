@@ -2,7 +2,7 @@ export type IconEntry = {
   name: string;
   svg: string;
   size?: number;
-  kind?: "pixel" | "brand";
+  kind?: "pixel" | "brand" | "brand-color";
 };
 
 export function toPascal(kebab: string) {

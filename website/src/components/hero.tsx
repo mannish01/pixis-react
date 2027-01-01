@@ -198,7 +198,7 @@ export function Hero({
               <span className="pulse-dot size-1.5 rounded-full bg-pink" />
               Pixel-art + brand marks · MIT
               <span className="hidden border-l border-border pl-2 text-dim sm:inline">
-                v0.5.0
+                v0.6.0
               </span>
             </div>
 
@@ -238,7 +238,7 @@ export function Hero({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-              <span>493 icons</span>
+              <span>575 icons</span>
               <span className="size-1 rounded-full bg-pink" />
               <span>React 18+</span>
               <span className="size-1 rounded-full bg-pink" />

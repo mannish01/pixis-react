@@ -5,7 +5,7 @@ export const DOC_GROUPS = [
   "More",
 ] as const;
 
-export const DOC_VERSION = "v0.5.0";
+export const DOC_VERSION = "v0.6.0";
 export const DOC_LAST_UPDATED = "December 29, 2026";
 
 export type DocGroup = (typeof DOC_GROUPS)[number];
@@ -26,9 +26,9 @@ export const DOC_SECTIONS: DocSection[] = [
     kicker: "Overview",
     group: "Getting started",
     description:
-      "What @mannish01/pixis-react is, what is inside the 493 icons, and how the pixel and brand marks are built.",
+      "What @mannish01/pixis-react is, what is inside the 575 icons, and how the pixel and brand marks are built.",
     search:
-      "@mannish01/pixis-react 493 icons 316 pixel 177 brand 24 editing 24 developer 129 domains services pixel art MIT React 18+",
+      "@mannish01/pixis-react 575 icons 316 pixel 218 monochrome 41 brand-color 24 editing 44 developer 145 domains 5 messaging Devicons pixel art MIT React 18+",
   },
   {
     id: "installation",
@@ -90,8 +90,8 @@ export const DOC_SECTIONS: DocSection[] = [
     kicker: "Guides",
     group: "Guides",
     description:
-      "Recolor pixel icons and brand marks with color or currentColor, and how the 177 brand logos are organized.",
-    search: "color currentColor recolor brand logos 32×32 pixelated Icon git-hub editing developer domains 177 Simple Icons trademark",
+      "Recolor pixel icons and brand marks with color or currentColor, and how the 218 monochrome brand marks and 41 brand-color variants are organized.",
+    search: "color currentColor recolor brand logos 32×32 pixelated Icon git-hub editing developer domains 218 monochrome 41 brand-color Devicons trademark",
   },
   {
     id: "icon-browser",
@@ -109,7 +109,7 @@ export const DOC_SECTIONS: DocSection[] = [
     group: "Guides",
     description:
       "Sources, pixelation, manifest generation, package builds, and how to add or regenerate icons.",
-    search: "build regenerate pixelate manifest scripts build:icons generate-manifest npm pack source 177 493",
+    search: "build regenerate pixelate manifest scripts build:icons generate-manifest npm pack source 218 41 575",
   },
   {
     id: "faq",

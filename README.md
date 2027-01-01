@@ -4,9 +4,9 @@ Pixel-art icons and pixelated brand marks for React, with a Next.js showcase.
 
 ## Structure
 
-- `icons/` — the publishable npm package `@mannish01/pixis-react`: 493 icons (316 pixel
-  marks at 16×16 + 177 brand marks at 32×32), source, build scripts, and
-  generated manifest.
+- `icons/` — the publishable npm package `@mannish01/pixis-react`: 575 icons
+  (316 pixel marks at 16×16 + 218 monochrome brand marks + 41 brand-color
+  variants, all at 32×32), source, build scripts, and generated manifest.
 - `website/` — the Next.js demo site with search, preview modal, copy/download,
   and `/docs`. Live at <https://mannish01.github.io/pixis-react/>, deployed by
   `.github/workflows/deploy-pages.yml` as a static export.
@@ -30,8 +30,8 @@ icon sources change.
 
 ## npm status
 
-`@mannish01/pixis-react@0.5.0` is published and set as `latest` on npm. A clean
-install exposes 493 icon exports; `GitHub` is 32×32 crisp and `academic-cap` is
+`@mannish01/pixis-react@0.6.0` is the current source version. A clean
+install exposes 575 icon exports; `GitHub` is 32×32 crisp and `academic-cap` is
 16×16 crisp.
 
 To publish a future version from `icons/`:
@@ -48,5 +48,5 @@ account uses 2FA, use `npm publish --access public --otp=<code>`.
 ## License
 
 MIT for the code and generated icons. Heroicons sources are MIT; Simple Icons
-source data is CC0-1.0. Brand names and logos remain trademarks of their
-respective owners.
+source data is CC0-1.0; Devicons source data is MIT. Brand names and logos
+remain trademarks of their respective owners.

@@ -103,17 +103,18 @@ const CONTENT: Record<string, ReactNode> = {
     <>
       <P>
         @mannish01/pixis-react is a React icon package built on a strict pixel grid. It ships
-        493 icons: 316 Heroicons pixel marks at 16×16 and 177 Simple Icons brand
-        logos pixelated at 32×32. The package is MIT licensed, has zero runtime
-        dependencies, and is distributed as ESM, CommonJS, and type declarations.
+        575 icons: 316 Heroicons pixel marks at 16×16, 218 monochrome brand marks
+        pixelated at 32×32, and 41 Devicons color variants that preserve native
+        palettes. The package is MIT licensed, has zero runtime dependencies, and
+        is distributed as ESM, CommonJS, and type declarations.
       </P>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ["493", "total icons"],
+          ["575", "total icons"],
           ["316", "pixel marks · 16×16"],
-          ["177", "brand logos · 32×32"],
-          ["0", "runtime dependencies"],
+          ["218", "monochrome brand marks · 32×32"],
+          ["41", "brand-color variants · 32×32"],
         ].map(([value, label]) => (
           <div
             key={label}
@@ -128,8 +129,10 @@ const CONTENT: Record<string, ReactNode> = {
       </div>
 
       <P>
-        The 177 brand marks break down into 24 editing apps, 24 developer tools,
-        and 129 domains/services. The 316 pixel marks cover common UI actions:
+        The 218 monochrome brand marks break down into 24 editing apps, 44
+        developer tools, 145 domains/services, and 5 messaging tools. The 41
+        Devicons color variants add native palettes to selected social, messaging,
+        and developer-tool marks. The 316 pixel marks cover common UI actions:
         arrows, media, files, charts, devices, communication, and more. Every icon
         is a true pixel mark: hard-edged rectangles, native viewBox, and{" "}
         <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">
@@ -139,9 +142,9 @@ const CONTENT: Record<string, ReactNode> = {
       </P>
 
       <Callout title="The numbers add up">
-        493 total = 316 pixel + 177 brand. 177 brand = 24 editing + 24 developer
-        + 129 domains/services. All counts are reflected in the manifest and the
-        package exports.
+        575 total = 316 pixel + 218 monochrome brand + 41 brand-color. 218 monochrome
+        brand = 24 editing + 44 developer + 145 domains/services + 5 messaging.
+        All counts are reflected in the manifest and the package exports.
       </Callout>
 
       <H3>What you can do</H3>
@@ -219,7 +222,7 @@ yarn add @mannish01/pixis-react`}
       <P>
         Pin or range the version to match your app. The current release is{" "}
         <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">
-          0.5.0
+          0.6.0
         </code>
         . A minimal manifest looks like this:
       </P>
@@ -229,7 +232,7 @@ yarn add @mannish01/pixis-react`}
         language="json"
         code={`{
   "dependencies": {
-    "@mannish01/pixis-react": "^0.5.0"
+    "@mannish01/pixis-react": "^0.6.0"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -423,7 +426,7 @@ export function Example() {
   "api-reference": (
     <>
       <P>
-        The package exposes 493 named components plus the{" "}
+        The package exposes 575 named components plus the{" "}
         <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">
           Icon
         </code>{" "}
@@ -647,39 +650,45 @@ export function Examples() {
       />
 
       <Callout tone="tip" title="Pixelated, not full-color">
-        All 177 brand marks are monochrome 32×32 pixel grids with
+        All 218 monochrome brand marks are monochrome 32×32 pixel grids with
         crispEdges. They inherit one color through currentColor or an explicit
-        color; they are not full-color artwork.
+        color. The 41 brand-color variants preserve their native 32×32 pixel
+        palette, so they are intentionally not recolorable as one flat color.
       </Callout>
 
-      <H3>The 177 brand logos</H3>
+      <H3>The 218 monochrome brand marks</H3>
       <P>
-        Brand marks are grouped into 24 editing apps, 24 developer tools, and 129
-        domains/services. They cover creative tools, version control, runtimes,
-        frameworks, cloud and infrastructure, productivity, commerce, finance,
-        media, social, email, and domains. Each mark is a 32×32 pixel icon.
+        The monochrome marks are grouped into 24 editing apps, 44 developer
+        tools, 145 domains/services, and 5 messaging tools. They cover creative
+        tools, version control, runtimes, frameworks, cloud and infrastructure,
+        productivity, commerce, finance, media, social, email, and domains. The
+        41 Devicons color variants add native palettes to selected social,
+        messaging, and developer-tool marks.
       </P>
 
       <Table
         headers={["Group", "Count", "Examples"]}
         rows={[
           ["Editing apps", "24", "Adobe Photoshop, Figma, Sketch, Affinity, Canva, Blender"],
-          ["Developer tools", "24", "GitHub, Gitlab, Docker, Kubernetes, Node.js, TypeScript"],
-          ["Domains/services", "129", "Google, YouTube, Notion, Shopify, Stripe, Vercel"],
+          ["Developer tools", "44", "GitHub, Gitlab, Docker, Kubernetes, Node.js, TypeScript"],
+          ["Domains/services", "145", "Google, YouTube, Notion, Shopify, Stripe, Vercel"],
+          ["Messaging", "5", "Slack, Gitter, Intercom, Microsoft Teams, NATS"],
+          ["Brand-color variants", "41", "Devicons native palettes for selected social/dev marks"],
         ]}
       />
 
       <Callout tone="warning" title="Trademarks remain their own">
-        Simple Icons source data is CC0-1.0, but brand names and logos are
-        trademarks of their owners. Pixis is not affiliated with or endorsed by
-        any brand. Do not imply official endorsement; use marks in a nominative,
-        descriptive way and respect each brand's guidelines.
+        Simple Icons and Devicons source data are permissively licensed, but
+        brand names and logos are trademarks of their owners. Pixis is not
+        affiliated with or endorsed by any brand. Do not imply official
+        endorsement; use marks in a nominative, descriptive way and respect each
+        brand's guidelines.
       </Callout>
 
       <P>
         The package's MIT license covers the code and generated pixel marks. The
-        underlying Simple Icons data is CC0-1.0. Heroicons pixel sources are MIT.
-        See the license section for the full summary.
+        Heroicons pixel sources are MIT; Simple Icons data is CC0-1.0; Devicons
+        source data is MIT. See the license section for the full summary.
       </P>
     </>
   ),
@@ -687,7 +696,7 @@ export function Examples() {
   "icon-browser": (
     <>
       <P>
-        The website browser is the quick way to inspect all 493 icons. It loads the
+        The website browser is the quick way to inspect all 575 icons. It loads the
         static manifest, searches by normalized name, previews a 160px pixel grid,
         and lets you copy or download the SVG.
       </P>
@@ -704,6 +713,16 @@ export function Examples() {
       />
 
       <P>
+        The type filters are <strong>All icons</strong>, <strong>Pixel marks</strong>,
+        {}
+        <strong>Brand marks</strong> (218 monochrome marks), and{}
+        {}
+        <strong>Colored</strong> (41 Devicons palette variants). The Colored filter
+        leaves the 218 monochrome marks out, so the native-palette set is easy to
+        inspect on its own.
+      </P>
+
+      <P>
         Pixel icons show a 16×16 source and scale to 160px at 10×. Brand logos show
         a 32×32 source and scale to 160px at 5×. The modal labels the native size,
         kind, source, and default size so the grid is never ambiguous.
@@ -714,8 +733,8 @@ export function Examples() {
         <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">
           public/icons-manifest.json
         </code>
-        . The current manifest has 493 entries: 316 pixel at 16×16 and 177 brand
-        at 32×32.
+        . The current manifest has 575 entries: 316 pixel at 16×16, 218 monochrome
+        brand at 32×32, and 41 brand-color variants at 32×32.
       </Callout>
 
       <P>
@@ -733,9 +752,11 @@ export function Examples() {
     <>
       <P>
         The package is generated from source SVGs. Pixel icons come from the 16×16
-        Heroicons pipeline; brand marks come from 24×24 Simple Icons sources and
-        are pixelated to 32×32. The build writes components, types, the manifest,
-        and the npm tarball.
+        Heroicons pipeline; monochrome brand marks come from 24×24 Simple Icons
+        sources and Devicons monochrome exports, pixelated to 32×32. Devicons
+        color exports are pixelated with a color-aware converter to preserve
+        native palettes. The build writes components, types, the manifest, and
+        the npm tarball.
       </P>
 
       <CodeBlock
@@ -744,10 +765,13 @@ export function Examples() {
         code={`# pixel 16×16 icons from smooth sources
 python3 scripts/pixelate.py --backup
 
-# pixelate 177 brand sources to 32×32
+# pixelate 218 monochrome brand sources to 32×32
 python3 scripts/pixelate.py --size 32 \\
   --input assets/brands-src/svg \\
   --output assets/brands/svg
+
+# pixelate Devicons color exports to 32×32, preserving palettes
+python3 scripts/pixelate_color.py <source.svg> <output>Color.svg
 
 # generate components and types
 npm run build:icons
@@ -765,11 +789,12 @@ npm pack`}
         rows={[
           ["Pixel sources", ".backup/svg-smooth (smooth originals)", "316 icons"],
           ["Pixel output", "assets/svg (16×16 generated)", "316 icons"],
-          ["Brand sources", "assets/brands-src/svg (24×24)", "177 sources"],
-          ["Brand output", "assets/brands/svg (32×32 generated)", "177 icons"],
-          ["Components", "src/icons", "493 components"],
-          ["Manifest", "scripts/icons-manifest.json", "493 entries"],
-          ["Package", "dist + mannish01-pixis-react-0.5.0.tgz", "493 exports"],
+          ["Monochrome brand sources", "assets/brands-src/svg + Devicons monochrome exports", "218 sources"],
+          ["Monochrome brand output", "assets/brands/svg (32×32 generated)", "218 icons"],
+          ["Color output", "assets/brands/svg/*Color.svg (32×32 generated)", "41 icons"],
+          ["Components", "src/icons", "575 components"],
+          ["Manifest", "scripts/icons-manifest.json", "575 entries"],
+          ["Package", "dist + mannish01-pixis-react-0.6.0.tgz", "575 exports"],
         ]}
       />
 
@@ -842,11 +867,11 @@ npm pack`}
           ],
           [
             "Can I recolor the icons?",
-            "Yes. Pass a color string or rely on currentColor/CSS color. The marks are monochrome; there is no separate color prop per pixel.",
+            "Yes. Pass a color string or rely on currentColor/CSS color. Monochrome marks use one color. The 41 Devicons color variants preserve their native palette and are not a single flat color.",
           ],
           [
             "Are brand logos pixelated?",
-            "Yes. All 177 are monochrome 32×32 pixel grids with crispEdges; they are not full-color artwork.",
+            "Yes. All 218 monochrome brand marks are 32×32 pixel grids with crispEdges; the 41 brand-color variants are also 32×32 pixel grids with their native palette. They are not full-color 2D artwork.",
           ],
           [
             "Can I use a brand logo with <Icon>?",

@@ -48,7 +48,7 @@ const icons = files.map((f) => {
     name,
     svg,
     size: is32 ? 32 : is24 ? 24 : 16,
-    kind: is32 ? "brand" : is24 ? "brand" : "pixel",
+    kind: is32 && name.endsWith("Color") ? "brand-color" : is32 ? "brand" : is24 ? "brand" : "pixel",
   };
 });
 
@@ -61,7 +61,8 @@ if (missing.length > 0) {
 
 const problems = [];
 for (const icon of icons) {
-  const isBrand = icon.kind === "brand";
+  const isBrand = icon.kind === "brand" || icon.kind === "brand-color";
+  const isColor = icon.kind === "brand-color";
   const expectedViewBox = isBrand ? "0 0 32 32" : "0 0 16 16";
   const expectedSize = isBrand ? 32 : 16;
   const inner = icon.svg
@@ -79,8 +80,9 @@ for (const icon of icons) {
   if (!icon.svg.includes('shape-rendering="crispEdges"')) {
     problems.push(`${icon.name}: missing shape-rendering="crispEdges"`);
   }
-  if (!icon.svg.includes('fill="currentColor"')) {
-    problems.push(`${icon.name}: missing fill="currentColor"`);
+  const hasColor = icon.svg.includes("fill=\"currentColor\"") || icon.svg.includes('fill="#');
+  if (!hasColor) {
+    problems.push(`${icon.name}: missing fill="currentColor" or a color value`);
   }
   if (!/<rect\b/.test(inner)) {
     problems.push(`${icon.name}: no pixel rect elements`);

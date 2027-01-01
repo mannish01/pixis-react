@@ -16,7 +16,7 @@ export function DocsFooter() {
               </span>
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-              Documentation for the 493-icon pixel-art and brand-mark package.
+              Documentation for the 575-icon pixel-art and brand-mark package.
               Built for the pixel.
             </p>
             <PwaInstall />

@@ -23,16 +23,16 @@ export function DocsIntro() {
             Build with pixel-perfect icons.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Everything you need to install @mannish01/pixis-react, use the 493 icons, understand
+            Everything you need to install @mannish01/pixis-react, use the 575 icons, understand
             the 16×16 and 32×32 grids, recolor marks, and regenerate the package.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-dim">
             <span className="rounded-md border border-border bg-surface-2 px-2 py-1">
-              493 icons
+              575 icons
             </span>
             <span className="rounded-md border border-border bg-surface-2 px-2 py-1">
-              177 brand logos
+              218 monochrome brand marks + 41 brand-color variants
             </span>
             <span className="rounded-md border border-border bg-surface-2 px-2 py-1">
               0 runtime deps

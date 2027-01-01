@@ -40,12 +40,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
   description:
-    "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32. Install the npm package, search, preview, copy, or download any icon.",
+    "575 icons for React: 316 pixel-art 16×16 icons plus 218 monochrome brand marks and 41 brand-color variants at 32×32 (24 editing, 44 developer, 145 domains/services, and 5 messaging). Install the npm package, search, preview, copy, or download any icon.",
   metadataBase: metadataBase,
   openGraph: {
     title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:
-      "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos (24 editing, 24 developer, 129 domains/services) at 32×32, distributed as a tree-shakable npm package.",
+      "575 icons for React: 316 pixel-art 16×16 icons plus 218 monochrome brand marks and 41 brand-color variants at 32×32 (24 editing, 44 developer, 145 domains/services, and 5 messaging), distributed as a tree-shakable npm package.",
     type: "website",
     url: absolute(`${basePath}/`),
     siteName: "pixis",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "@mannish01/pixis-react — pixel-art React icons + brand logos",
     description:
-      "493 icons for React: 316 pixel-art 16×16 icons plus 177 pixelated brand logos, distributed as a tree-shakable npm package.",
+      "575 icons for React: 316 pixel-art 16×16 icons plus 218 monochrome brand marks and 41 brand-color variants, distributed as a tree-shakable npm package.",
     images: [absolute(`${basePath}/og.png`)],
   },
   alternates: {

@@ -183,7 +183,7 @@ export function SiteHeader({
             pixis
           </span>
           <span className="hidden rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] text-dim md:inline">
-            v0.5.0
+            v0.6.0
           </span>
         </a>
 
@@ -373,7 +373,7 @@ export function SiteHeader({
             </button>
           </div>
           <p className="mt-3 font-mono text-[10px] text-dim">
-            v0.5.0 · 0 runtime deps
+            v0.6.0 · 0 runtime deps
           </p>
         </div>
       )}

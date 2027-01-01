@@ -1,12 +1,15 @@
 # @mannish01/pixis-react
 
-An icon library for React with two kinds of marks:
+An icon library for React with three kinds of marks:
 
 - **316 pixel-art icons** derived from **Heroicons** (MIT licensed), drawn on a
   strict 16×16 grid.
-- **177 monochrome brand logos** from [Simple Icons](https://simpleicons.org/)
-  (CC0-1.0), pixelated as 32×32 marks: 24 editing apps, 24 developer tools,
-  and 129 domain/service logos.
+- **218 monochrome brand marks** from [Simple Icons](https://simpleicons.org/)
+  (CC0-1.0) and [Devicons](https://devicons.io/) (MIT), pixelated as 32×32
+  marks: 24 editing apps, 44 developer tools, 145 domains/services, and 5
+  messaging tools.
+- **41 brand-color variants** from Devicons, pixelated to 32×32 with their native
+  palettes preserved.
 
 ## Install
 
@@ -57,13 +60,18 @@ Pixel icons follow these rules:
 - `shapeRendering="crispEdges"` — no anti-aliasing, sharp pixels.
 - `width`/`height` controlled by the `size` prop.
 
-Brand logos are monochrome pixel-art marks:
+Monochrome brand marks are single-color pixel-art marks:
 
 - `viewBox="0 0 32 32"` — 32×32 pixel grid.
 - `fill="currentColor"` — single-color marks that inherit text color.
 - `shapeRendering="crispEdges"` — no anti-aliasing, sharp pixels.
 - Default `size` is 32. Use sizes that are multiples of 32 (32, 64, 96, 128…);
   pass `color` or set CSS `color` to customize them.
+
+Brand-color variants are named with a `Color` suffix (for example
+`SlackColor`). They keep the Devicons palette (`#36C5F0`, `#2EB67D`, …) and
+should not be recolored as one flat color; their `color` prop only affects the
+root, not the painted pixels.
 
 ## Adding new icons
 
@@ -82,18 +90,20 @@ The script auto-generates:
 - `src/icons/index.ts` — barrel export (tree-shakable)
 - `src/types.ts` — `IconName` union type for the `<Icon name="...">` wrapper
 
-`scripts/pixelate.py` handles both pixel grids. Keep the smooth originals in
-`.backup/` if you want to regenerate them, and run:
+`scripts/pixelate.py` handles monochrome grids and `scripts/pixelate_color.py`
+handles Devicons color exports. Keep the smooth originals in `.backup/` if you
+want to regenerate them, and run:
 
 ```bash
 python3 scripts/pixelate.py --backup   # 16×16 icons in assets/svg/
 python3 scripts/pixelate.py --size 32 --input assets/brands-src/svg \
-  --output assets/brands/svg  # 32×32 brand logos
+  --output assets/brands/svg  # 32×32 monochrome brand marks
+python3 scripts/pixelate_color.py <source.svg> <name>Color.svg  # color variant
 npm run build:icons
 npm run build
 ```
 
-## Included icons (493)
+## Included icons (575)
 
 **316 Heroicons pixel-art icons** at 16×16: arrows, bells, books, calendars,
 cameras, charts, checkmarks, clouds, code, currency, devices, documents, folders,
@@ -101,17 +111,20 @@ hearts, homes, links, locks, mail, maps, menu, moons, music, phones,
 play/pause, plus/minus, search, settings, shields, stars, suns, trash, users,
 wifi, and more.
 
-**177 brand logos** at 32×32: 24 editing apps (Adobe Photoshop, Illustrator,
+**218 monochrome brand marks plus 41 brand-color variants** at 32×32: 24 editing apps (Adobe Photoshop, Illustrator,
 InDesign, Premiere Pro, After Effects, Lightroom, Audition; Figma, Sketch,
 Affinity Photo, Affinity Designer, Affinity Publisher, CorelDRAW, GIMP, Krita,
 Inkscape, Canva, Photopea, Pixlr, DaVinci Resolve, Audacity, Blender, Pro Tools,
-Ableton Live) and 24 developer tools (GitHub, Gitlab, Bitbucket, Git, Docker,
+Ableton Live) and 44 developer tools (GitHub, Gitlab, Bitbucket, Git, Docker,
 Kubernetes, Node.js, React, Next.js, TypeScript, JavaScript, Vite, Webpack,
 Tailwind CSS, Postman, npm, Yarn, Homebrew, ESLint, Prettier, Vim, GitHub
-Copilot, GNU Bash, and VSCodium), plus 129 domain/service logos (browsers/search,
-social/messaging, media/streaming, cloud/dev/infrastructure, productivity,
-e-commerce/finance, creative/portfolio, and email/domains), including Google,
-Google Chrome, YouTube, Notion, Shopify, Stripe, Vercel, and DigitalOcean.
+Copilot, GNU Bash, and VSCodium), plus 145 domain/service logos and 5 messaging
+tools (Slack, Gitter, Intercom, Microsoft Teams, and NATS). The 41 Devicons
+color variants add native palettes to selected social, messaging, and
+developer-tool marks. They cover browsers/search, social/messaging,
+media/streaming, cloud/dev/infrastructure, productivity, e-commerce/finance,
+creative/portfolio, and email/domains, including Google, Google Chrome,
+YouTube, Notion, Shopify, Stripe, Vercel, and DigitalOcean.
 
 ## Pixel art
 
@@ -135,6 +148,6 @@ for 16×16 icons, and 32/64/96/128… for the 32×32 brand logos. A 24px size is
 ## License
 
 - Pixel icons: [Heroicons](https://github.com/tailwindlabs/heroicons) — MIT licensed.
-- Brand logos: [Simple Icons](https://simpleicons.org/) — CC0-1.0. Brand names
-  and logos remain trademarks of their respective owners.
+- Brand marks: [Simple Icons](https://simpleicons.org/) — CC0-1.0; [Devicons](https://devicons.io/) — MIT.
+  Brand names and logos remain trademarks of their respective owners.
 - Wrapper code and build pipeline: MIT.

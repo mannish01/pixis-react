@@ -151,7 +151,7 @@ export function DocsSidebar() {
               <span aria-hidden="true">→</span>
             </a>
             <p className="mt-2 px-2 text-[10px] leading-relaxed text-dim">
-              493 icons · 177 brand logos · 0 runtime deps
+              575 icons · 218 monochrome + 41 brand-color · 0 runtime deps
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-[10px] text-dim">
               <span>Last updated {DOC_LAST_UPDATED}</span>

@@ -12,7 +12,7 @@ import {
 import { filterIcons, type IconEntry } from "@/lib/icon-code";
 import { CloseIcon, PlusIcon, SearchIcon } from "./icons";
 
-type Filter = "all" | "pixel" | "brand";
+type Filter = "all" | "pixel" | "brand" | "brand-color";
 
 function IconCard({
   icon,
@@ -81,13 +81,18 @@ export function IconBrowser({
     { value: "all" as Filter, label: "All icons" },
     { value: "pixel" as Filter, label: "Pixel marks" },
     { value: "brand" as Filter, label: "Brand marks" },
+    { value: "brand-color" as Filter, label: "Colored" },
   ];
 
   const filtered = useMemo(() => {
     const byQuery = filterIcons(icons, deferredQuery);
     if (filter === "all") return byQuery;
     return byQuery.filter((icon) =>
-      filter === "brand" ? icon.kind === "brand" : icon.kind !== "brand",
+      filter === "brand"
+        ? icon.kind === "brand"
+        : filter === "brand-color"
+          ? icon.kind === "brand-color"
+          : icon.kind !== "brand",
     );
   }, [icons, deferredQuery, filter]);
 
@@ -97,13 +102,15 @@ export function IconBrowser({
     const nextFilter = params.get("kind");
 
     setQuery(nextQuery);
-    setFilter(nextFilter === "pixel" || nextFilter === "brand" ? nextFilter : "all");
+    setFilter(nextFilter === "pixel" || nextFilter === "brand" || nextFilter === "brand-color" ? nextFilter : "all");
 
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search);
       setQuery(params.get("q") ?? "");
       setFilter(
-        params.get("kind") === "pixel" || params.get("kind") === "brand"
+        params.get("kind") === "pixel" ||
+          params.get("kind") === "brand" ||
+          params.get("kind") === "brand-color"
           ? (params.get("kind") as Filter)
           : "all",
       );
@@ -212,7 +219,7 @@ export function IconBrowser({
               ? "Loading…"
               : error
                 ? "Unavailable"
-                : "v0.5.0"}
+                : "v0.6.0"}
           </p>
         </div>
 
