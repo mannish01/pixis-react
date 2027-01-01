@@ -1,10 +1,10 @@
 # @mannish01/pixis-react website
 
-A dark editorial showcase for the **Pixis React** library — 575
+A dark editorial showcase for the **Pixis React** library — 935
 icons on a strict grid, with glassy black surfaces and white type: 316 pixel-art
-icons at 16×16 plus 218 monochrome pixelated brand marks and 41 brand-color
-variants at 32×32 (24 editing apps, 44 developer tools, 145 domains/services, and
-5 messaging tools). Search, preview, copy code, or
+icons at 16×16 plus 397 monochrome pixelated brand marks and 222 brand-color
+variants at 32×32 (24 editing apps, 206 developer tools, 145 domains/services, and
+22 messaging tools). Search, preview, copy code, or
 download any SVG. Switch to light with the sun/moon button in the navbar; the
 choice is remembered on this device.
 
@@ -37,10 +37,10 @@ desktop use the browser menu → Install app.
 
 ## Features
 
-- **575 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,
-  plus 218 monochrome brand marks from Simple Icons (CC0-1.0) and Devicons (MIT)
-  at 32×32 (24 editing apps, 44 developer tools, 145 domains/services, and
-  5 messaging tools), plus 41 Devicons color variants with native palettes
+- **935 icons**: 316 pixel-art icons from Heroicons (MIT licensed) at 16×16,
+  plus 397 monochrome brand marks from Simple Icons (CC0-1.0) and Devicons (MIT)
+  at 32×32 (24 editing apps, 206 developer tools, 145 domains/services, and
+  22 messaging tools), plus 222 Devicons color variants with native palettes
 - Asymmetrical hero: Instrument Serif headline, mono wordmark, live code specimen,
   and floating icon previews
 - Icon marquee, scroll reveals, count-up stats, and restrained motion
@@ -77,7 +77,7 @@ numbers or acronyms (`Bars2`, `XMark`) resolve correctly.
 
 ## Pixel art pipeline
 
-Icons are true 16×16 pixel art generated from the Heroicons sources. The 218
+Icons are true 16×16 pixel art generated from the Heroicons sources. The 397
 monochrome brand marks are 32×32 pixel art generated from Simple Icons and
 Devicons monochrome exports; the 41 color variants are generated from Devicons
 color exports with their palettes preserved:
@@ -108,10 +108,10 @@ npm run build        # tsup: CJS + ESM + type declarations
 npm pack             # creates mannish01-pixis-react-0.6.0.tgz
 ```
 
-The package exposes 575 icons plus the `Icon` wrapper (`name="arrow-down"` or
+The package exposes 935 icons plus the `Icon` wrapper (`name="arrow-down"` or
 `name="ArrowDown"`), with working `dist/index.js` and `dist/index.mjs` entry
-points. Monochrome brand marks are 32×32 pixel-art marks (218, including 145
-domain/service logos and 5 messaging tools); the 41 color variants carry native
+points. Monochrome brand marks are 32×32 pixel-art marks (397, including 145
+domain/service logos and 22 messaging tools); the 222 color variants carry native
 palettes; pixel icons are 16×16.
 
 ## Build for production

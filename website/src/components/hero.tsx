@@ -238,7 +238,7 @@ export function Hero({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-              <span>575 icons</span>
+              <span>935 icons</span>
               <span className="size-1 rounded-full bg-pink" />
               <span>React 18+</span>
               <span className="size-1 rounded-full bg-pink" />

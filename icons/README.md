@@ -4,11 +4,11 @@ An icon library for React with three kinds of marks:
 
 - **316 pixel-art icons** derived from **Heroicons** (MIT licensed), drawn on a
   strict 16×16 grid.
-- **218 monochrome brand marks** from [Simple Icons](https://simpleicons.org/)
+- **397 monochrome brand marks** from [Simple Icons](https://simpleicons.org/)
   (CC0-1.0) and [Devicons](https://devicons.io/) (MIT), pixelated as 32×32
-  marks: 24 editing apps, 44 developer tools, 145 domains/services, and 5
+  marks: 24 editing apps, 206 developer tools, 145 domains/services, and 22
   messaging tools.
-- **41 brand-color variants** from Devicons, pixelated to 32×32 with their native
+- **222 brand-color variants** from Devicons, pixelated to 32×32 with their native
   palettes preserved.
 
 ## Install
@@ -103,7 +103,7 @@ npm run build:icons
 npm run build
 ```
 
-## Included icons (575)
+## Included icons (935)
 
 **316 Heroicons pixel-art icons** at 16×16: arrows, bells, books, calendars,
 cameras, charts, checkmarks, clouds, code, currency, devices, documents, folders,
@@ -111,15 +111,15 @@ hearts, homes, links, locks, mail, maps, menu, moons, music, phones,
 play/pause, plus/minus, search, settings, shields, stars, suns, trash, users,
 wifi, and more.
 
-**218 monochrome brand marks plus 41 brand-color variants** at 32×32: 24 editing apps (Adobe Photoshop, Illustrator,
+**397 monochrome brand marks plus 222 brand-color variants** at 32×32: 24 editing apps (Adobe Photoshop, Illustrator,
 InDesign, Premiere Pro, After Effects, Lightroom, Audition; Figma, Sketch,
 Affinity Photo, Affinity Designer, Affinity Publisher, CorelDRAW, GIMP, Krita,
 Inkscape, Canva, Photopea, Pixlr, DaVinci Resolve, Audacity, Blender, Pro Tools,
-Ableton Live) and 44 developer tools (GitHub, Gitlab, Bitbucket, Git, Docker,
+Ableton Live) and 206 developer tools (GitHub, Gitlab, Bitbucket, Git, Docker,
 Kubernetes, Node.js, React, Next.js, TypeScript, JavaScript, Vite, Webpack,
 Tailwind CSS, Postman, npm, Yarn, Homebrew, ESLint, Prettier, Vim, GitHub
-Copilot, GNU Bash, and VSCodium), plus 145 domain/service logos and 5 messaging
-tools (Slack, Gitter, Intercom, Microsoft Teams, and NATS). The 41 Devicons
+Copilot, GNU Bash, and VSCodium), plus 145 domain/service logos and 22 messaging
+tools (Slack, Gitter, Intercom, Microsoft Teams, and NATS). The 222 Devicons
 color variants add native palettes to selected social, messaging, and
 developer-tool marks. They cover browsers/search, social/messaging,
 media/streaming, cloud/dev/infrastructure, productivity, e-commerce/finance,

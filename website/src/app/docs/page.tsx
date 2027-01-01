@@ -10,7 +10,7 @@ import { ScrollProgress } from "@/components/interaction";
 export const metadata: Metadata = {
   title: "Documentation — @mannish01/pixis-react",
   description:
-    "Documentation for 575 pixel-art icons and brand logos: installation, quick start, API, icon names, pixel rules, color, the browser, build, FAQ, and license.",
+    "Documentation for 935 pixel-art icons and brand logos: installation, quick start, API, icon names, pixel rules, color, the browser, build, FAQ, and license.",
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/docs/`,
   },

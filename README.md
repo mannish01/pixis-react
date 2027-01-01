@@ -4,8 +4,8 @@ Pixel-art icons and pixelated brand marks for React, with a Next.js showcase.
 
 ## Structure
 
-- `icons/` — the publishable npm package `@mannish01/pixis-react`: 575 icons
-  (316 pixel marks at 16×16 + 218 monochrome brand marks + 41 brand-color
+- `icons/` — the publishable npm package `@mannish01/pixis-react`: 935 icons
+  (316 pixel marks at 16×16 + 397 monochrome brand marks + 222 brand-color
   variants, all at 32×32), source, build scripts, and generated manifest.
 - `website/` — the Next.js demo site with search, preview modal, copy/download,
   and `/docs`. Live at <https://mannish01.github.io/pixis-react/>, deployed by
@@ -31,7 +31,7 @@ icon sources change.
 ## npm status
 
 `@mannish01/pixis-react@0.6.0` is the current source version. A clean
-install exposes 575 icon exports; `GitHub` is 32×32 crisp and `academic-cap` is
+install exposes 935 icon exports; `GitHub` is 32×32 crisp and `academic-cap` is
 16×16 crisp.
 
 To publish a future version from `icons/`:

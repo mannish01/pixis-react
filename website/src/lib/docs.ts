@@ -26,9 +26,9 @@ export const DOC_SECTIONS: DocSection[] = [
     kicker: "Overview",
     group: "Getting started",
     description:
-      "What @mannish01/pixis-react is, what is inside the 575 icons, and how the pixel and brand marks are built.",
+      "What @mannish01/pixis-react is, what is inside the 935 icons, and how the pixel and brand marks are built.",
     search:
-      "@mannish01/pixis-react 575 icons 316 pixel 218 monochrome 41 brand-color 24 editing 44 developer 145 domains 5 messaging Devicons pixel art MIT React 18+",
+      "@mannish01/pixis-react 935 icons 316 pixel 397 monochrome 222 brand-color 24 editing 206 developer 145 domains 22 messaging Devicons pixel art MIT React 18+",
   },
   {
     id: "installation",
@@ -90,8 +90,8 @@ export const DOC_SECTIONS: DocSection[] = [
     kicker: "Guides",
     group: "Guides",
     description:
-      "Recolor pixel icons and brand marks with color or currentColor, and how the 218 monochrome brand marks and 41 brand-color variants are organized.",
-    search: "color currentColor recolor brand logos 32×32 pixelated Icon git-hub editing developer domains 218 monochrome 41 brand-color Devicons trademark",
+      "Recolor pixel icons and brand marks with color or currentColor, and how the 397 monochrome brand marks and 222 brand-color variants are organized.",
+    search: "color currentColor recolor brand logos 32×32 pixelated Icon git-hub editing developer domains 397 monochrome 222 brand-color Devicons trademark",
   },
   {
     id: "icon-browser",
@@ -109,7 +109,7 @@ export const DOC_SECTIONS: DocSection[] = [
     group: "Guides",
     description:
       "Sources, pixelation, manifest generation, package builds, and how to add or regenerate icons.",
-    search: "build regenerate pixelate manifest scripts build:icons generate-manifest npm pack source 218 41 575",
+    search: "build regenerate pixelate manifest scripts build:icons generate-manifest npm pack source 397 222 935",
   },
   {
     id: "faq",
