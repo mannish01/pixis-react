@@ -133,8 +133,8 @@ export function IconModal({
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[auto_1fr]">
-          <div className="relative flex items-center justify-center border-b border-border bg-black/30 p-6 md:border-b-0 md:border-r">
+        <div className="grid min-w-0 min-h-0 flex-1 overflow-y-auto md:grid-cols-[auto_1fr]">
+          <div className="relative flex min-w-0 items-center justify-center border-b border-border bg-black/30 p-6 md:border-b-0 md:border-r">
             <div className="pixel-grid pointer-events-none absolute inset-0 opacity-60" />
             <div className="glass-panel backdrop-blur-xl relative grid size-56 place-items-center rounded-xl border border-border bg-surface/60 p-6">
               <span
@@ -152,7 +152,7 @@ export function IconModal({
             </span>
           </div>
 
-          <div className="flex flex-col gap-4 p-4 sm:p-5">
+          <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
             <div className="mb-1 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 px-3 py-2">
               <label
                 htmlFor="icon-color"
