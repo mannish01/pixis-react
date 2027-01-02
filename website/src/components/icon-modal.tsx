@@ -12,6 +12,17 @@ import {
 import { CloseIcon, DownloadIcon } from "./icons";
 import { CopyButton } from "./interaction";
 
+const PRESET_COLORS = [
+  "#ffffff",
+  "#0a0a0a",
+  "#a1a1aa",
+  "#f43f5e",
+  "#a78bfa",
+  "#38bdf8",
+  "#4ade80",
+  "#facc15",
+];
+
 export function IconModal({
   icon,
   onClose,
@@ -28,13 +39,17 @@ export function IconModal({
   const viewBoxSize = viewBox.split(/\s+/).pop();
   const iconSize = icon.size ?? (viewBoxSize === "32" ? 32 : viewBoxSize === "24" ? 24 : 16);
   const isBrand = icon.kind === "brand" || iconSize === 32;
+  const isColorIcon = icon.kind === "brand-color";
   const [color, setColor] = useState("#ffffff");
   const [previewSize, setPreviewSize] = useState(iconSize);
   const previewSizes = Array.from(
     new Set([16, 24, 32, 48, 64, iconSize]),
   ).sort((left, right) => left - right);
-  const usage = usageSource(icon, color);
-  const iconUsage = iconUsageSource(icon, color);
+  // Brand-color marks bake in their own palette, so a single color value
+  // would not change them and only pollutes the copied code.
+  const colorValue = isColorIcon ? undefined : color;
+  const usage = usageSource(icon, colorValue);
+  const iconUsage = iconUsageSource(icon, colorValue);
   const component = componentSource(icon);
 
   useEffect(() => {
@@ -153,29 +168,80 @@ export function IconModal({
           </div>
 
           <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
-            <div className="mb-1 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 px-3 py-2">
-              <label
-                htmlFor="icon-color"
-                className="text-[11px] uppercase tracking-wider text-dim"
-              >
-                Color
-              </label>
-              <input
-                id="icon-color"
-                type="color"
-                value={color}
-                onChange={(event) => setColor(event.target.value)}
-                className="size-7 cursor-pointer rounded-md border border-border bg-surface p-0"
-              />
-              <code className="font-mono text-[11px] text-muted">{color}</code>
-              <button
-                type="button"
-                onClick={() => setColor("#ffffff")}
-                className="rounded-md border border-border px-2 py-1 text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
-              >
-                Reset
-              </button>
-            </div>
+            {isColorIcon ? (
+              <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface/40 p-3">
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-pink" />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-dim">
+                    Native colors
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                    This variant ships with its own palette, so the color
+                    picker is hidden.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-border bg-surface/40 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] uppercase tracking-wider text-dim">
+                    Color
+                  </p>
+                  <code className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                    {color}
+                  </code>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  {PRESET_COLORS.map((swatch) => {
+                    const active =
+                      swatch.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={swatch}
+                        type="button"
+                        onClick={() => setColor(swatch)}
+                        aria-label={`Set color to ${swatch}`}
+                        aria-pressed={active}
+                        className={`size-6 rounded-full border transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink ${
+                          active
+                            ? "border-foreground ring-2 ring-foreground/30"
+                            : "border-border/70"
+                        }`}
+                        style={{ backgroundColor: swatch }}
+                      />
+                    );
+                  })}
+
+                  <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
+
+                  <label className="flex cursor-pointer items-center gap-1.5 rounded-md border border-border px-2 py-1 transition-colors hover:border-border-strong focus-within:ring-2 focus-within:ring-pink/40">
+                    <span
+                      className="size-3.5 rounded-full border border-white/25"
+                      style={{ backgroundColor: color }}
+                    />
+                    <span className="font-mono text-[11px] text-muted">
+                      Custom
+                    </span>
+                    <input
+                      id="icon-color"
+                      type="color"
+                      value={color}
+                      onChange={(event) => setColor(event.target.value)}
+                      className="sr-only"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    onClick={() => setColor("#ffffff")}
+                    className="ml-auto rounded-md px-2 py-1 text-[11px] text-dim transition-colors hover:text-foreground"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] uppercase tracking-wider text-dim">
@@ -273,18 +339,11 @@ export function IconModal({
             </details>
 
             <p className="text-[11px] leading-relaxed text-dim">
-              {isBrand
-                ? `Pixelated 32×32 brand mark. Recolor with the picker, \`color\`, or CSS \`color\`; it also works as a normal icon via \`<Icon name="${toKebab(icon.name)}" />\`. `
-                : "Pixelated 16×16 mark. Recolor with the picker, `color`, or CSS `color`. "}
-              Accepts{" "}
-              <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[10px] text-foreground">
-                size
-              </code>
-              ,{" "}
-              <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[10px] text-foreground">
-                color
-              </code>
-              , and all SVG props. Defaults to {iconSize}.
+              {isColorIcon
+                ? `Brand-color variant at 32×32 with a baked-in palette. The picker is hidden because the native colors can't be changed with a single value. Accepts size and SVG props; defaults to ${iconSize}.`
+                : isBrand
+                  ? `Pixelated 32×32 brand mark. Recolor with the picker, \`color\`, or CSS \`color\`; it also works as a normal icon via \`<Icon name="${toKebab(icon.name)}" />\`. Accepts size, color, and all SVG props. Defaults to ${iconSize}.`
+                  : `Pixelated 16×16 mark. Recolor with the picker, \`color\`, or CSS \`color\`. Accepts size, color, and all SVG props. Defaults to ${iconSize}.`}
             </p>
           </div>
         </div>
