@@ -168,20 +168,7 @@ export function IconModal({
           </div>
 
           <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
-            {isColorIcon ? (
-              <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface/40 p-3">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-pink" />
-                <div>
-                  <p className="text-[11px] uppercase tracking-wider text-dim">
-                    Native colors
-                  </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                    This variant ships with its own palette, so the color
-                    picker is hidden.
-                  </p>
-                </div>
-              </div>
-            ) : (
+            {!isColorIcon && (
               <div className="rounded-xl border border-border bg-surface/40 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] uppercase tracking-wider text-dim">
@@ -340,7 +327,7 @@ export function IconModal({
 
             <p className="text-[11px] leading-relaxed text-dim">
               {isColorIcon
-                ? `Brand-color variant at 32×32 with a baked-in palette. The picker is hidden because the native colors can't be changed with a single value. Accepts size and SVG props; defaults to ${iconSize}.`
+                ? `Brand-color variant at 32×32 with its native palette. Accepts size and SVG props; defaults to ${iconSize}.`
                 : isBrand
                   ? `Pixelated 32×32 brand mark. Recolor with the picker, \`color\`, or CSS \`color\`; it also works as a normal icon via \`<Icon name="${toKebab(icon.name)}" />\`. Accepts size, color, and all SVG props. Defaults to ${iconSize}.`
                   : `Pixelated 16×16 mark. Recolor with the picker, \`color\`, or CSS \`color\`. Accepts size, color, and all SVG props. Defaults to ${iconSize}.`}
